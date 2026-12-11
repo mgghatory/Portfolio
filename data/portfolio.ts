@@ -84,7 +84,7 @@ export const PROFILE = {
   cloudRegion: "eg-central-1",
   github: "https://github.com/mujemi26",
   linkedin: "https://linkedin.com/in/mgghatory",
-  cvUrl: "https://drive.google.com/file/d/1P9mB1bcsbkEInW5wHQmKrSW6qK8pz36X/view?usp=sharing",
+  cvUrl: "https://drive.google.com/file/d/16jHcUuznWBTxmW_R3QYTcrZvjsTiXrde/view?usp=sharing",
   siteUrl: "https://mgghatory.vercel.app",
   aboutParagraphs: [
     "As a proactive and solution-oriented DevOps Engineer, I specialize in building and maintaining robust CI/CD pipelines, implementing Infrastructure as Code, and operating cloud-native platforms across AWS, Azure, and on-premises Kubernetes clusters.",
