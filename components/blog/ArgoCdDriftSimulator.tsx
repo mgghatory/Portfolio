@@ -50,10 +50,10 @@ export function ArgoCdDriftSimulator() {
   }
 
   return (
-    <div className="not-prose my-8 rounded-2xl border border-cyan-500/30 bg-card/85 backdrop-blur-xl shadow-xl overflow-hidden">
+    <div className="not-prose my-8 rounded-2xl border border-primary/30 bg-card/85 backdrop-blur-xl shadow-xl overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-muted/50 border-b border-border/70">
         <div className="flex items-center gap-2.5">
-          <GitBranch className="h-4 w-4 text-cyan-500" />
+          <GitBranch className="h-4 w-4 text-primary" />
           <span className="font-mono text-xs font-bold uppercase tracking-wider">
             Interactive GitOps Drift Simulator
           </span>
@@ -71,7 +71,7 @@ export function ArgoCdDriftSimulator() {
                 triggerSync("selfHeal enabled -> reconciling existing drift...")
               }
             }}
-            className="accent-cyan-500 h-4 w-4 rounded"
+            className="accent-primary h-4 w-4 rounded"
           />
           <span>selfHeal: <strong className={selfHeal ? "text-emerald-500" : "text-muted-foreground"}>{String(selfHeal)}</strong></span>
         </label>
@@ -82,7 +82,7 @@ export function ArgoCdDriftSimulator() {
         <div className="min-w-0 rounded-xl border border-border bg-background/60 p-4 space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono uppercase text-muted-foreground">Git Source of Truth</span>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-500 border border-blue-500/20">
+            <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">
               HEAD: main
             </span>
           </div>
@@ -101,7 +101,7 @@ export function ArgoCdDriftSimulator() {
             <span
               className={`inline-flex items-center gap-1 text-[11px] font-mono px-2.5 py-0.5 rounded-full border ${
                 reconciling
-                  ? "bg-blue-500/10 text-blue-500 border-blue-500/30"
+                  ? "bg-primary/10 text-primary border-primary/30"
                   : inSync
                     ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/30"
                     : "bg-amber-500/15 text-amber-500 border-amber-500/40"
@@ -176,8 +176,8 @@ export function ArgoCdDriftSimulator() {
           )}
         </div>
 
-        <div className="rounded-lg bg-slate-950 text-slate-300 px-3.5 py-2.5 font-mono text-xs border border-slate-800">
-          <span className="text-cyan-400 mr-2">$</span>
+        <div className="rounded-lg bg-[#090d16] text-[#e2e8f0] px-3.5 py-2.5 font-mono text-xs border border-border">
+          <span className="text-indigo-400 mr-2">$</span>
           {eventLog}
         </div>
       </div>

@@ -4,7 +4,18 @@ import { useState, useMemo } from "react"
 import Link from "next/link"
 import { motion } from "motion/react"
 import { ArrowLeft, Search, Hash, Terminal } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Card } from "@/components/ui/card"
+import { Separator } from "@/components/ui/separator"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
 import { BlogCard } from "@/components/BlogCard"
 import { ThemeToggle } from "@/components/ThemeToggle"
 import { SoundToggle } from "@/components/SoundToggle"
@@ -48,17 +59,20 @@ export function BlogExplorer({ posts }: { posts: BlogPostMeta[] }) {
       />
 
       <div className="relative z-10">
-        <nav className="border-b border-border/70 bg-background/80 backdrop-blur-xl sticky top-0 z-50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-3.5">
-            <Link href="/">
-              <Button variant="ghost" size="sm" className="group">
+        <nav className="border-b border-border bg-background/80 backdrop-blur-xl sticky top-0 z-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <Button variant="ghost" size="sm" className="group" asChild>
+              <Link href="/">
                 <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform" />
                 <span>Portfolio</span>
-              </Button>
-            </Link>
-            <div className="flex items-center gap-2 font-mono font-bold text-sm tracking-wider">
-              <Terminal size={16} className="text-cyan-500" />
+              </Link>
+            </Button>
+            <div className="flex items-center gap-2 font-mono font-semibold text-sm tracking-wider">
+              <Terminal size={16} className="text-primary" />
               <span>~/BLOG</span>
+              <Badge variant="outline" className="hidden sm:inline-flex font-mono text-[10px]">
+                ⌘K
+              </Badge>
             </div>
             <div className="flex items-center gap-1">
               <SoundToggle />
@@ -67,18 +81,35 @@ export function BlogExplorer({ posts }: { posts: BlogPostMeta[] }) {
           </div>
         </nav>
 
-        <section className="pt-16 pb-10 px-4 text-center">
+        <section className="pt-10 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <Breadcrumb className="mb-8">
+            <BreadcrumbList className="font-mono text-xs">
+              <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                  <Link href="/">Home</Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage>Blog</BreadcrumbPage>
+              </BreadcrumbItem>
+            </BreadcrumbList>
+          </Breadcrumb>
+
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="max-w-4xl mx-auto"
+            className="max-w-4xl mx-auto text-center"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-600 dark:text-cyan-400 text-xs font-mono mb-5">
-              <span className="h-2 w-2 rounded-full bg-cyan-500 animate-pulse" />
+            <Badge
+              variant="outline"
+              className="gap-2 px-3 py-1 rounded-full font-mono text-xs mb-5 bg-card/80"
+            >
+              <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
               INTERACTIVE ENGINEERING LOGS
-            </div>
-            <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-4">
+            </Badge>
+            <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-4">
               DevOps Insights
             </h1>
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -87,48 +118,49 @@ export function BlogExplorer({ posts }: { posts: BlogPostMeta[] }) {
           </motion.div>
         </section>
 
-        <section className="sticky top-16 z-40 px-4 mb-12">
-          <div className="max-w-3xl mx-auto bg-card/85 backdrop-blur-xl border border-border rounded-2xl p-2.5 shadow-lg">
-            <div className="flex flex-col md:flex-row gap-2">
+        <section className="sticky top-20 z-40 px-4 mb-10">
+          <Card className="max-w-3xl mx-auto bg-card/90 backdrop-blur-xl border-border p-2.5 shadow-lg gap-0">
+            <div className="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                 <input
                   type="text"
+                  aria-label="Search engineering articles"
                   placeholder="Search articles, tools, tags..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 bg-muted/50 border border-transparent rounded-xl text-sm focus:border-cyan-500/50 focus:outline-none"
+                  className="w-full pl-9 pr-4 py-2 bg-muted/50 border border-border rounded-lg text-sm focus:border-ring focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar px-1">
+              <Separator orientation="vertical" className="hidden md:block h-6" />
+
+              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar px-0.5">
                 {categories.map((cat) => (
-                  <button
+                  <Button
                     key={cat}
                     type="button"
+                    size="sm"
+                    variant={selectedCategory === cat ? "default" : "ghost"}
                     onClick={() => {
                       playClick()
                       setSelectedCategory(cat)
                     }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
-                      selectedCategory === cat
-                        ? "bg-primary text-primary-foreground shadow-sm"
-                        : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                    }`}
+                    className="h-8 px-3 text-xs font-mono whitespace-nowrap"
                   >
                     {cat}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
-          </div>
+          </Card>
         </section>
 
-        <section className="px-4 pb-28 max-w-7xl mx-auto">
+        <section className="px-4 sm:px-6 lg:px-8 pb-28 max-w-7xl mx-auto">
           {filteredPosts.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-muted-foreground">
               <Hash className="w-10 h-10 mb-3 opacity-30" />
-              <p>No matching articles found.</p>
+              <p className="font-mono text-sm">No matching articles found.</p>
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">

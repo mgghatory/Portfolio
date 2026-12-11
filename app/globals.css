@@ -3,8 +3,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-sans), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
@@ -36,20 +37,20 @@
 }
 
 :root {
-  --shadow-color: 218deg 38% 62%;
+  --shadow-color: 222deg 36% 62%;
   --shadow-elevation-low:
-    0px 0.5px 0.6px hsl(var(--shadow-color) / 0.22),
-    0px 1.1px 1.3px -1.2px hsl(var(--shadow-color) / 0.22),
-    0px 2.8px 3.2px -2.5px hsl(var(--shadow-color) / 0.22);
+    0px 0.5px 0.6px hsl(var(--shadow-color) / 0.2),
+    0px 1.1px 1.3px -1.2px hsl(var(--shadow-color) / 0.2),
+    0px 2.8px 3.2px -2.5px hsl(var(--shadow-color) / 0.2);
   --shadow-elevation-medium:
-    0px 0.5px 0.6px hsl(var(--shadow-color) / 0.24),
-    0px 2px 2.3px -0.8px hsl(var(--shadow-color) / 0.24),
-    0px 5.2px 6px -1.7px hsl(var(--shadow-color) / 0.24),
-    0px 12.8px 14.8px -2.5px hsl(var(--shadow-color) / 0.24);
+    0px 0.5px 0.6px hsl(var(--shadow-color) / 0.22),
+    0px 2px 2.3px -0.8px hsl(var(--shadow-color) / 0.22),
+    0px 5.2px 6px -1.7px hsl(var(--shadow-color) / 0.22),
+    0px 12.8px 14.8px -2.5px hsl(var(--shadow-color) / 0.22);
 }
 
 .dark {
-  --shadow-color: 222deg 70% 2%;
+  --shadow-color: 224deg 60% 2%;
   --shadow-elevation-low:
     0px 1px 2px hsl(var(--shadow-color) / 0.45),
     0px 3px 6px hsl(var(--shadow-color) / 0.35),
@@ -81,59 +82,59 @@
 
 :root {
   color-scheme: light;
-  --accent-ui-light: #2563eb;
-  --accent-ui-dark: #22d3ee;
+  --accent-ui-light: #4f46e5;
+  --accent-ui-dark: #6366f1;
   --scrollbar-thumb: #64748b;
-  --scrollbar-track: #e2e8f0;
+  --scrollbar-track: #e8eef7;
   accent-color: var(--accent-ui-light);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-  --background: 210 40% 98%;
-  --foreground: 222 47% 11%;
+  --background: 220 50% 97.6%;
+  --foreground: 223 49% 8.4%;
   --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
+  --card-foreground: 223 49% 8.4%;
   --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
-  --primary: 221 83% 53%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 93%;
+  --popover-foreground: 223 49% 8.4%;
+  --primary: 243 75% 59%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 216 47% 94%;
   --secondary-foreground: 222 47% 11%;
-  --muted: 210 40% 94%;
-  --muted-foreground: 215 16% 42%;
-  --accent: 199 89% 48%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 214 32% 88%;
-  --input: 214 32% 88%;
-  --ring: 221 83% 53%;
-  --radius: 0.75rem;
+  --muted: 216 42% 95%;
+  --muted-foreground: 215 19% 35%;
+  --accent: 226 100% 94%;
+  --accent-foreground: 245 54% 42%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 217 36% 90%;
+  --input: 217 36% 90%;
+  --ring: 243 75% 59%;
+  --radius: 0.625rem;
 }
 
 .dark {
   color-scheme: dark;
-  --scrollbar-thumb: #64748b;
-  --scrollbar-track: #0f172a;
+  --scrollbar-thumb: #475569;
+  --scrollbar-track: #0f1624;
   accent-color: var(--accent-ui-dark);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
-  --background: 224 52% 4%;
-  --foreground: 210 40% 98%;
-  --card: 222 47% 7%;
-  --card-foreground: 210 40% 98%;
-  --popover: 222 47% 7%;
-  --popover-foreground: 210 40% 98%;
-  --primary: 199 89% 48%;
-  --primary-foreground: 222 47% 11%;
-  --secondary: 217 33% 14%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217 33% 14%;
+  --background: 222 42% 6%;
+  --foreground: 210 40% 96%;
+  --card: 220 41% 10%;
+  --card-foreground: 210 40% 96%;
+  --popover: 220 42% 13%;
+  --popover-foreground: 210 40% 96%;
+  --primary: 243 75% 59%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 221 38% 14.5%;
+  --secondary-foreground: 214 32% 91%;
+  --muted: 220 39% 13.5%;
   --muted-foreground: 215 20% 65%;
-  --accent: 217 91% 60%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 63% 45%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 217 33% 16%;
-  --input: 217 33% 16%;
-  --ring: 199 89% 48%;
+  --accent: 221 44% 20%;
+  --accent-foreground: 230 94% 82%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 217 33% 17.5%;
+  --input: 217 33% 17.5%;
+  --ring: 239 84% 67%;
 }
 
 @layer base {
@@ -146,10 +147,21 @@
   }
   body {
     overflow-x: clip;
-    @apply bg-background text-foreground antialiased selection:bg-cyan-500/30 selection:text-cyan-950 dark:selection:text-cyan-100;
+    text-rendering: optimizeLegibility;
+    @apply bg-background text-foreground leading-relaxed antialiased selection:bg-primary/25 selection:text-foreground;
   }
   h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
     text-wrap: balance;
+  }
+  h1, h2 {
+    letter-spacing: -0.025em;
+  }
+  h3, h4 {
+    letter-spacing: -0.015em;
+  }
+  code, pre, kbd, .font-mono {
+    font-variant-ligatures: contextual;
   }
   main p,
   main li,
@@ -201,23 +213,6 @@
   [role="region"] {
     border: 1px solid CanvasText;
   }
-}
-
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
 }
 
 /* Native CSS Scroll Progress Indicator (modern-web-guidance) */
@@ -377,23 +372,46 @@ html.dark .devops-callout.callout-important::before {
 }
 
 .devops-callout.callout-note {
-  border-color: rgb(6 182 212);
-  background-color: rgb(6 182 212 / 0.08);
+  border-color: rgb(79 70 229);
+  background-color: rgb(79 70 229 / 0.08);
 }
 .devops-callout.callout-note::before {
-  color: rgb(8 145 178);
+  color: rgb(79 70 229);
 }
 html.dark .devops-callout.callout-note::before {
-  color: rgb(34 211 238);
+  color: rgb(129 140 248);
 }
 
-@media (pointer: fine) {
-  body.custom-cursor-active {
-    cursor: none;
+@keyframes arch-flow {
+  from {
+    stroke-dashoffset: 24;
   }
-  body.custom-cursor-active a,
-  body.custom-cursor-active button,
-  body.custom-cursor-active [role="button"] {
-    cursor: none;
+  to {
+    stroke-dashoffset: 0;
   }
+}
+
+.arch-edge-animated {
+  stroke-dasharray: 6 6;
+  animation: arch-flow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-edge-animated {
+    animation: none;
+  }
+}
+
+html.splash-scroll-lock,
+html.splash-scroll-lock body {
+  overflow: hidden !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+html.splash-scroll-lock::-webkit-scrollbar,
+html.splash-scroll-lock body::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }

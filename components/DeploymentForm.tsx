@@ -118,13 +118,13 @@ export function DeploymentForm() {
   }
 
   return (
-    <div className="dark-surface w-full max-w-2xl mx-auto bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl h-full flex flex-col text-slate-100">
-      <div className="bg-slate-900 px-5 py-4 border-b border-slate-800 flex items-center justify-between shrink-0">
+    <div className="w-full max-w-2xl mx-auto bg-card border border-border rounded-2xl overflow-hidden shadow-xl h-full flex flex-col text-card-foreground">
+      <div className="bg-muted/40 px-5 py-4 border-b border-border flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3">
           <div className="h-3 w-3 rounded-full bg-emerald-500 animate-pulse" />
-          <h3 className="font-mono text-sm font-semibold text-slate-100">New Deployment (Contact)</h3>
+          <h3 className="font-mono text-sm font-semibold text-foreground">New Deployment (Contact)</h3>
         </div>
-        <div className="text-xs text-slate-400 font-mono">{PROFILE.cloudRegion}</div>
+        <div className="text-xs text-muted-foreground font-mono">{PROFILE.cloudRegion}</div>
       </div>
 
       <div className="p-5 sm:p-6 flex-1 flex flex-col">
@@ -145,14 +145,14 @@ export function DeploymentForm() {
 
           {/* Name */}
           <div>
-            <label htmlFor="contact-name" className="block text-xs font-mono text-slate-300 mb-1 uppercase tracking-wider">
+            <label htmlFor="contact-name" className="block text-xs font-mono text-foreground/90 mb-1 uppercase tracking-wider">
               Project Owner (Your Name)
             </label>
-            <span id="name-hint" className="block text-[11px] font-mono text-slate-400 mb-1.5">
+            <span id="name-hint" className="block text-[11px] font-mono text-muted-foreground mb-1.5">
               Minimum 2 characters
             </span>
-            <div className="flex items-center bg-slate-900/90 border border-slate-700 rounded-lg px-3 focus-within:border-cyan-500 transition-colors">
-              <span className="text-slate-500 font-mono text-xs select-none mr-1">portfolio/</span>
+            <div className="flex items-center bg-muted/40 border border-input rounded-lg px-3 focus-within:border-primary transition-colors">
+              <span className="text-muted-foreground font-mono text-xs select-none mr-1">portfolio/</span>
               <input
                 id="contact-name"
                 name="name"
@@ -169,13 +169,13 @@ export function DeploymentForm() {
                   e.currentTarget.classList.remove("user-invalid-fallback")
                   syncFieldAria(e.currentTarget)
                 }}
-                className="flex-1 min-w-0 bg-transparent border-none focus:outline-none text-white font-mono text-sm py-2.5 placeholder:text-slate-600"
+                className="flex-1 min-w-0 bg-transparent border-none focus:outline-none text-foreground font-mono text-sm py-2.5 placeholder:text-muted-foreground/60"
                 placeholder="Jane Doe"
               />
             </div>
             <div
               id="name-error"
-              className={`field-error-msg items-center gap-1.5 text-xs text-red-400 mt-1.5 font-mono ${
+              className={`field-error-msg items-center gap-1.5 text-xs text-destructive mt-1.5 font-mono ${
                 touchedInvalid.name ? "!flex" : ""
               }`}
             >
@@ -186,10 +186,10 @@ export function DeploymentForm() {
 
           {/* Email */}
           <div>
-            <label htmlFor="contact-email" className="block text-xs font-mono text-slate-300 mb-1 uppercase tracking-wider">
+            <label htmlFor="contact-email" className="block text-xs font-mono text-foreground/90 mb-1 uppercase tracking-wider">
               Return Webhook (Email)
             </label>
-            <span id="email-hint" className="block text-[11px] font-mono text-slate-400 mb-1.5">
+            <span id="email-hint" className="block text-[11px] font-mono text-muted-foreground mb-1.5">
               Format: you@example.com
             </span>
             <input
@@ -207,12 +207,12 @@ export function DeploymentForm() {
                 e.currentTarget.classList.remove("user-invalid-fallback")
                 syncFieldAria(e.currentTarget)
               }}
-              className="w-full bg-slate-900/90 border border-slate-700 rounded-lg px-3 py-2.5 focus:outline-none focus:border-cyan-500 text-white font-mono text-sm placeholder:text-slate-600 transition-colors"
+              className="w-full bg-muted/40 border border-input rounded-lg px-3 py-2.5 focus:outline-none focus:border-primary text-foreground font-mono text-sm placeholder:text-muted-foreground/60 transition-colors"
               placeholder="jane@company.com"
             />
             <div
               id="email-error"
-              className={`field-error-msg items-center gap-1.5 text-xs text-red-400 mt-1.5 font-mono ${
+              className={`field-error-msg items-center gap-1.5 text-xs text-destructive mt-1.5 font-mono ${
                 touchedInvalid.email ? "!flex" : ""
               }`}
             >
@@ -223,10 +223,10 @@ export function DeploymentForm() {
 
           {/* Message */}
           <div className="flex-1 flex flex-col">
-            <label htmlFor="contact-message" className="block text-xs font-mono text-slate-300 mb-1 uppercase tracking-wider">
+            <label htmlFor="contact-message" className="block text-xs font-mono text-foreground/90 mb-1 uppercase tracking-wider">
               Environment Variables (Message)
             </label>
-            <span id="message-hint" className="block text-[11px] font-mono text-slate-400 mb-1.5">
+            <span id="message-hint" className="block text-[11px] font-mono text-muted-foreground mb-1.5">
               Minimum 10 characters
             </span>
             <textarea
@@ -243,12 +243,12 @@ export function DeploymentForm() {
                 e.currentTarget.classList.remove("user-invalid-fallback")
                 syncFieldAria(e.currentTarget)
               }}
-              className="w-full flex-1 min-h-[120px] bg-slate-900/90 border border-slate-700 rounded-lg p-3 focus:outline-none focus:border-cyan-500 text-slate-100 font-mono text-sm resize-y placeholder:text-slate-600 transition-colors"
+              className="w-full flex-1 min-h-[120px] bg-muted/40 border border-input rounded-lg p-3 focus:outline-none focus:border-primary text-foreground font-mono text-sm resize-y placeholder:text-muted-foreground/60 transition-colors"
               placeholder={'MESSAGE="Hi Muhammad, let\'s discuss Kubernetes & cloud automation..."'}
             />
             <div
               id="message-error"
-              className={`field-error-msg items-center gap-1.5 text-xs text-red-400 mt-1.5 font-mono ${
+              className={`field-error-msg items-center gap-1.5 text-xs text-destructive mt-1.5 font-mono ${
                 touchedInvalid.message ? "!flex" : ""
               }`}
             >
@@ -263,17 +263,17 @@ export function DeploymentForm() {
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: "auto", opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
-                className="bg-black/80 border border-slate-800 rounded-lg p-3.5 font-mono text-xs space-y-1 overflow-hidden"
+                className="bg-muted/70 border border-border rounded-lg p-3.5 font-mono text-xs space-y-1 overflow-hidden"
               >
                 {logs.map((line, i) => (
                   <div
                     key={i}
                     className={
                       line.startsWith("✓")
-                        ? "text-emerald-400 font-semibold"
+                        ? "text-emerald-600 dark:text-emerald-400 font-semibold"
                         : line.startsWith("✗")
-                          ? "text-red-400"
-                          : "text-cyan-300/90"
+                          ? "text-destructive"
+                          : "text-primary"
                     }
                   >
                     {line}
@@ -283,7 +283,7 @@ export function DeploymentForm() {
             )}
           </AnimatePresence>
 
-          <div className="flex items-center justify-end pt-3 border-t border-slate-800">
+          <div className="flex items-center justify-end pt-3 border-t border-border">
             <PushableButton
               type="submit"
               variant={status === "deployed" ? "emerald" : "primary"}

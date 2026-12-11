@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { motion } from "motion/react"
 import { ExternalLink, Calendar, Check } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { TiltCard } from "@/components/TiltCard"
 import { OptimizedSection } from "@/components/OptimizedSection"
@@ -18,21 +19,23 @@ const CERT_LOGOS: Record<string, string> = {
 }
 
 const STATS = [
-  { label: "Certifications", value: "4", color: "text-blue-600 dark:text-cyan-400" },
+  { label: "Certifications", value: "4", color: "text-primary" },
   { label: "Verified", value: "100%", color: "text-emerald-600 dark:text-emerald-400" },
-  { label: "Cloud Platforms", value: "3", color: "text-indigo-600 dark:text-indigo-400" },
+  { label: "Cloud Platforms", value: "3", color: "text-primary" },
   { label: "Latest Year", value: "2024", color: "text-amber-600 dark:text-amber-400" },
 ]
 
 export function CertificationsSection() {
   return (
-    <OptimizedSection className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/35">
+    <OptimizedSection id="certifications" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/35">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-14">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+          <Badge variant="outline" className="font-mono text-xs mb-3">
+            {"// 04. CERTIFICATIONS"}
+          </Badge>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
             <Sparkles>Certifications &amp; Achievements</Sparkles>
           </h2>
-          <div className="w-20 h-1 bg-linear-to-r/oklch from-cyan-500 to-blue-600 mx-auto mb-4 rounded-full" />
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             Verified credentials validating expertise in cloud architecture, Linux systems, and DevOps automation.
           </p>
@@ -61,7 +64,7 @@ export function CertificationsSection() {
                   {cert.verified && (
                     <div
                       title="Verified Credential"
-                      className="absolute top-3.5 right-3.5 z-20 bg-emerald-500 text-white rounded-full p-1 shadow-md"
+                      className="absolute top-3.5 right-3.5 z-20 bg-primary text-primary-foreground rounded-full p-1 shadow-md"
                     >
                       <Boop rotation={18} scale={1.15}>
                         <Check className="w-3.5 h-3.5" />
@@ -86,7 +89,7 @@ export function CertificationsSection() {
 
                     <div className="flex-grow flex flex-col justify-between">
                       <div>
-                        <h3 className="font-bold text-lg mb-1.5 group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
+                        <h3 className="font-bold text-lg mb-1.5 group-hover:text-primary transition-colors">
                           {cert.name}
                         </h3>
                         <p className="text-sm text-muted-foreground mb-3 font-medium">

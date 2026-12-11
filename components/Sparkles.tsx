@@ -12,7 +12,7 @@ interface SparkleSpec {
   left: string
 }
 
-const SPARKLE_COLORS = ["#22d3ee", "#38bdf8", "#818cf8", "#fbbf24"]
+const SPARKLE_COLORS = ["#6366f1", "#3b82f6", "#818cf8", "#93c5fd"]
 
 function generateSparkle(index: number): SparkleSpec {
   return {

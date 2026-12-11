@@ -38,7 +38,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
     <aside className="hidden xl:block sticky top-24 self-start">
       <div className="rounded-2xl border border-border/70 bg-card/70 backdrop-blur-xl p-5 shadow-sm">
         <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground mb-4">
-          <List className="h-3.5 w-3.5 text-cyan-500" />
+          <List className="h-3.5 w-3.5 text-primary" />
           <span>Table of Contents</span>
         </div>
 
@@ -58,7 +58,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
                   item.level === 3 ? "pl-5 text-xs" : "pl-3"
                 } ${
                   isActive
-                    ? "border-cyan-500 text-cyan-600 dark:text-cyan-400 font-semibold"
+                    ? "border-primary text-primary font-semibold"
                     : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"
                 }`}
               >

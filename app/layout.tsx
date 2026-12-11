@@ -1,16 +1,35 @@
 import type { Metadata, Viewport } from "next"
-import { GeistSans } from "geist/font/sans"
-import { GeistMono } from "geist/font/mono"
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google"
 import { Toaster } from "sonner"
 import { ThemeProvider } from "@/components/theme-provider"
 import { SoundProvider } from "@/components/SoundProvider"
-import SmoothScroll from "@/components/SmoothScroll"
-import NoiseOverlay from "@/components/NoiseOverlay"
-import { CustomCursor } from "@/components/CustomCursor"
+import { TooltipProvider } from "@/components/ui/tooltip"
 import { DevOpsTerminal } from "@/components/DevOpsTerminal"
+import { SplashIntro } from "@/components/SplashIntro"
 import Navbar from "@/components/Navbar"
+import { getAllPosts } from "@/lib/blog"
 import { PROFILE } from "@/data/portfolio"
 import "./globals.css"
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+})
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display-sans",
+  display: "swap",
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+})
 
 export const metadata: Metadata = {
   title: `${PROFILE.name} - ${PROFILE.role}`,
@@ -73,8 +92,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "dark light",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#060913" },
+    { media: "(prefers-color-scheme: light)", color: "#f6f8fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#090d16" },
   ],
 }
 
@@ -83,22 +102,28 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const navPosts = getAllPosts().map(({ slug, title, tags }) => ({
+    slug,
+    title,
+    tags,
+  }))
+
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable}`}
+      className={`${inter.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className={GeistSans.className}>
+      <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <SoundProvider>
-            <SmoothScroll />
-            <NoiseOverlay />
-            <CustomCursor />
-            <DevOpsTerminal />
-            <Navbar />
-            {children}
-            <Toaster richColors position="bottom-right" />
+            <TooltipProvider delayDuration={200}>
+              <SplashIntro />
+              <DevOpsTerminal />
+              <Navbar posts={navPosts} />
+              {children}
+              <Toaster richColors position="bottom-right" />
+            </TooltipProvider>
           </SoundProvider>
         </ThemeProvider>
       </body>

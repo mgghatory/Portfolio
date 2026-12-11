@@ -27,7 +27,7 @@ const BLUEPRINTS: BlueprintSpec[] = [
     title: "GitOps with ArgoCD",
     tabLabel: "GitOps / ArgoCD",
     icon: GitBranch,
-    accentClass: "text-blue-500 dark:text-cyan-400",
+    accentClass: "text-primary",
     summary:
       "Declarative, pull-based Kubernetes delivery where Git serves as the single source of truth with automated drift detection and instant rollbacks.",
     highlights: [
@@ -66,7 +66,7 @@ spec:
     title: "Monitoring & Observability",
     tabLabel: "Prometheus & Grafana",
     icon: BarChart3,
-    accentClass: "text-orange-500 dark:text-amber-400",
+    accentClass: "text-amber-600 dark:text-amber-400",
     summary:
       "Full-stack Kubernetes telemetry with Prometheus service discovery, custom PromQL SLO dashboards in Grafana, and automated alert routing.",
     highlights: [
@@ -99,7 +99,7 @@ scrape_configs:
     title: "Infrastructure as Code",
     tabLabel: "Terraform & Ansible",
     icon: Code,
-    accentClass: "text-indigo-500 dark:text-indigo-400",
+    accentClass: "text-primary",
     summary:
       "Reproducible, modular multi-cloud infrastructure provisioned with Terraform state locking and hardened via idempotent Ansible playbooks.",
     highlights: [
@@ -232,19 +232,19 @@ export function DevOpsShowcaseSection() {
             </div>
 
             {/* Interactive Console Window */}
-            <div className="dark-surface min-w-0 w-full rounded-2xl bg-slate-950 border border-slate-800 shadow-2xl overflow-hidden font-mono text-xs sm:text-sm text-slate-200">
-              <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-3 bg-slate-900/90 border-b border-slate-800">
+            <div className="dark-surface min-w-0 w-full rounded-2xl bg-[#090d16] border border-border shadow-2xl overflow-hidden font-mono text-xs sm:text-sm text-[#f1f5f9]">
+              <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-3 bg-[#0f1624] border-b border-border/80">
                 <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                   <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-500/80 shrink-0" />
                   <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-500/80 shrink-0" />
                   <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-500/80 shrink-0" />
-                  <span className="ml-1 sm:ml-2 text-slate-400 text-xs truncate">{current.filename}</span>
+                  <span className="ml-1 sm:ml-2 text-[#94a3b8] text-xs truncate">{current.filename}</span>
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={rerunSimulation}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 text-xs transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 text-xs transition-colors"
                   >
                     <Play className="h-3 w-3" />
                     Run
@@ -252,7 +252,7 @@ export function DevOpsShowcaseSection() {
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-slate-300 text-xs transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-[#cbd5e1] text-xs transition-colors"
                   >
                     {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
                     {copied ? "Copied" : "Copy"}
@@ -260,19 +260,19 @@ export function DevOpsShowcaseSection() {
                 </div>
               </div>
 
-              <pre className="p-5 overflow-x-auto text-xs leading-relaxed text-cyan-200/90 border-b border-slate-800">
+              <pre className="p-5 overflow-x-auto text-xs leading-relaxed text-[#e2e8f0] border-b border-border/80">
                 <code>{current.code}</code>
               </pre>
 
-              <div className="p-5 bg-black/50 space-y-1.5 text-xs">
-                <div className="text-emerald-400">{current.cliCommand}</div>
+              <div className="p-5 bg-[#060911] space-y-1.5 text-xs">
+                <div className="text-indigo-300">{current.cliCommand}</div>
                 {simulated[current.id] ? (
                   current.cliOutput.map((line) => (
                     <motion.div
                       key={line}
                       initial={{ opacity: 0, x: -6 }}
                       animate={{ opacity: 1, x: 0 }}
-                      className={line.startsWith("✓") ? "text-emerald-400 font-semibold" : "text-slate-300"}
+                      className={line.startsWith("✓") ? "text-emerald-400 font-semibold" : "text-[#94a3b8]"}
                     >
                       {line}
                     </motion.div>

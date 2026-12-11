@@ -25,7 +25,7 @@ export function GlobalLatencyMap() {
       <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-border/60 bg-muted/30">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <Globe className="text-cyan-500 h-4 w-4 shrink-0" />
+            <Globe className="text-primary h-4 w-4 shrink-0" />
             <h3 className="font-bold text-sm truncate">3D Global Cloud Latency</h3>
           </div>
           <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground font-mono mt-0.5">
@@ -35,7 +35,7 @@ export function GlobalLatencyMap() {
         </div>
 
         <div className="text-left sm:text-right font-mono text-xs shrink-0">
-          <div className="font-semibold text-cyan-600 dark:text-cyan-400">{selectedRegion.region}</div>
+          <div className="font-semibold text-primary">{selectedRegion.region}</div>
           <div className="text-emerald-600 dark:text-emerald-400">{selectedRegion.latencyMs}ms RTT</div>
         </div>
       </div>
@@ -55,7 +55,7 @@ export function GlobalLatencyMap() {
               onClick={() => setSelectedRegion(region)}
               className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-colors border ${
                 active
-                  ? "bg-cyan-500/15 border-cyan-500/40 text-cyan-600 dark:text-cyan-300 font-semibold"
+                  ? "bg-primary/15 border-primary/40 text-primary font-semibold"
                   : "bg-background/50 border-border/60 text-muted-foreground hover:text-foreground"
               }`}
             >

@@ -12,6 +12,8 @@ import { ContactSection } from "@/components/sections/ContactSection"
 import { ScrollToTopButton } from "@/components/sections/ScrollToTopButton"
 import { StatusFooter } from "@/components/StatusFooter"
 import { OptimizedSection } from "@/components/OptimizedSection"
+import { Badge } from "@/components/ui/badge"
+import { Separator } from "@/components/ui/separator"
 import { EXPERIENCES, PROJECTS, SKILL_CATEGORIES } from "@/data/portfolio"
 
 export default function PortfolioPage() {
@@ -30,49 +32,73 @@ export default function PortfolioPage() {
       <main id="main-content" role="main">
         <HeroSection />
 
+        <Separator />
         <DevOpsLifecycle />
 
+        <Separator />
         <DevOpsShowcaseSection />
 
+        <Separator />
         <AboutSection />
 
-        <OptimizedSection id="experience" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/35">
+        <Separator />
+        <OptimizedSection id="experience" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/25">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-14">
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Experience</h2>
-              <div className="w-20 h-1 bg-gradient-to-r from-cyan-500 to-blue-600 mx-auto rounded-full" />
+              <Badge variant="outline" className="font-mono text-xs mb-3">
+                {"// 01. EXPERIENCE"}
+              </Badge>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+                Engineering Experience
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base">
+                Production Kubernetes operations, GitOps delivery, and cloud infrastructure automation.
+              </p>
             </div>
             <ExperiencePipeline experiences={EXPERIENCES} />
           </div>
         </OptimizedSection>
 
+        <Separator />
         <OptimizedSection id="projects" className="py-20 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-14">
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Technical Projects</h2>
-              <div className="w-20 h-1 bg-gradient-to-r from-cyan-500 to-blue-600 mx-auto rounded-full" />
+            <div className="text-center mb-12">
+              <Badge variant="outline" className="font-mono text-xs mb-3">
+                {"// 02. ARCHITECTURE & PROJECTS"}
+              </Badge>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+                Technical Projects
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base">
+                Filter by infrastructure domain or inspect system diagrams and capabilities.
+              </p>
             </div>
-            <div className="relative lg:-mx-8">
-              <ProjectsGallery projects={PROJECTS} />
-            </div>
+            <ProjectsGallery projects={PROJECTS} />
           </div>
         </OptimizedSection>
 
-        <OptimizedSection id="skills" className="py-20 px-4 sm:px-6 lg:px-8">
+        <Separator />
+        <OptimizedSection id="skills" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/25">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-bold mb-4">Skills &amp; Kubernetes Cluster</h2>
-              <div className="w-20 h-1 bg-gradient-to-r from-cyan-500 to-blue-600 mx-auto rounded-full mb-4" />
-              <p className="text-muted-foreground max-w-2xl mx-auto">
-                Interactive 3D cluster topology paired with a live resilience simulator. Inject chaos to watch self-healing in action.
+              <Badge variant="outline" className="font-mono text-xs mb-3">
+                {"// 03. CLUSTER & TOOLING"}
+              </Badge>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+                Skills &amp; Kubernetes Cluster
+              </h2>
+              <p className="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base">
+                Interactive 3D cluster topology paired with a live resilience simulator and categorized tooling matrix.
               </p>
             </div>
             <SkillCluster skills={SKILL_CATEGORIES} />
           </div>
         </OptimizedSection>
 
+        <Separator />
         <CertificationsSection />
 
+        <Separator />
         <ContactSection />
 
         <StatusFooter />

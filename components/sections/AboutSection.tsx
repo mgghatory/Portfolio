@@ -13,7 +13,7 @@ export function AboutSection() {
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-14">
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">About Me</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-cyan-500 to-blue-600 mx-auto rounded-full" />
+          <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
         </div>
 
         <Card className="p-5 sm:p-10 bg-card/80 backdrop-blur-xl border-border/80 shadow-xl rounded-3xl relative overflow-hidden">
@@ -24,7 +24,7 @@ export function AboutSection() {
               viewport={{ once: true }}
               className="mx-auto md:mx-0 flex flex-col items-center text-center min-w-0"
             >
-              <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-2 border-cyan-500/40 shadow-lg shadow-cyan-500/10">
+              <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-2 border-primary/40 shadow-lg shadow-primary/10">
                 <Image
                   src="/profile.jpg"
                   alt={PROFILE.name}
@@ -35,11 +35,11 @@ export function AboutSection() {
               </div>
               <div className="mt-4 space-y-1">
                 <div className="font-bold text-lg">{PROFILE.name}</div>
-                <div className="text-xs font-mono text-cyan-600 dark:text-cyan-400">
+                <div className="text-xs font-mono text-primary">
                   {PROFILE.role}
                 </div>
                 <div className="inline-flex items-center gap-1 text-xs text-muted-foreground pt-1">
-                  <MapPin className="h-3.5 w-3.5 text-blue-500" />
+                  <MapPin className="h-3.5 w-3.5 text-primary" />
                   <span>{PROFILE.location}</span>
                 </div>
               </div>
@@ -61,7 +61,7 @@ export function AboutSection() {
 
               <div className="pt-4 border-t border-border/70 grid sm:grid-cols-2 gap-4">
                 <div className="flex items-start gap-3 rounded-2xl bg-muted/50 p-4 border border-border/60">
-                  <GraduationCap className="h-5 w-5 text-blue-500 shrink-0 mt-0.5" />
+                  <GraduationCap className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                   <div>
                     <div className="text-sm font-semibold">{PROFILE.education.degree}</div>
                     <div className="text-xs text-muted-foreground mt-0.5">

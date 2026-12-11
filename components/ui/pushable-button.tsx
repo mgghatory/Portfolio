@@ -16,9 +16,9 @@ const VARIANT_STYLES: Record<
   { edge: string; front: string }
 > = {
   primary: {
-    edge: "bg-gradient-to-r from-blue-900 via-blue-800 to-cyan-800",
+    edge: "bg-gradient-to-r from-indigo-950 via-indigo-900 to-blue-900",
     front:
-      "bg-gradient-to-r from-blue-600 to-cyan-500 text-white border border-cyan-300/30",
+      "bg-gradient-to-r from-indigo-600 to-blue-600 text-white border border-indigo-400/35",
   },
   danger: {
     edge: "bg-gradient-to-r from-red-950 via-red-800 to-rose-900",

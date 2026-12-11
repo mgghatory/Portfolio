@@ -74,7 +74,7 @@ export function DevOpsTerminal() {
           target.isContentEditable) &&
         target !== inputRef.current
 
-      if ((e.key === "`" && !isEditingField) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) {
+      if (e.key === "`" && !isEditingField) {
         e.preventDefault()
         setIsOpen((prev) => !prev)
       }
@@ -82,8 +82,13 @@ export function DevOpsTerminal() {
         setIsOpen(false)
       }
     }
+    const handleOpenEvent = () => setIsOpen(true)
     window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
+    window.addEventListener("devops:open-terminal", handleOpenEvent)
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown)
+      window.removeEventListener("devops:open-terminal", handleOpenEvent)
+    }
   }, [])
 
   useEffect(() => {
@@ -310,9 +315,9 @@ export function DevOpsTerminal() {
     <>
       {!isOpen && (
         <motion.button
-          aria-label="Open DevOps interactive terminal (Cmd+K or backtick)"
-          title="DevOps Shell (` or Cmd+K)"
-          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 sm:bottom-6 sm:left-6 z-[85] flex items-center gap-2 px-3 sm:px-3.5 py-2.5 sm:py-3 bg-slate-950/90 text-cyan-400 rounded-full border border-cyan-500/30 shadow-xl backdrop-blur-xl hover:scale-105 transition-transform hover:border-cyan-400"
+          aria-label="Open DevOps interactive terminal (backtick key)"
+          title="DevOps Shell (` key)"
+          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 sm:bottom-6 sm:left-6 z-[85] flex items-center gap-2 px-3 sm:px-3.5 py-2.5 sm:py-3 bg-[#0f1624]/95 text-indigo-400 rounded-full border border-indigo-500/35 shadow-xl backdrop-blur-xl hover:scale-105 transition-transform hover:border-indigo-400"
           onClick={() => setIsOpen(true)}
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
@@ -331,15 +336,15 @@ export function DevOpsTerminal() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "100%", opacity: 0 }}
             transition={{ type: "spring", damping: 28, stiffness: 320 }}
-            className={`dark-surface fixed inset-x-0 bottom-0 z-[100] bg-slate-950/92 text-emerald-400 font-mono text-sm border-t border-cyan-500/30 shadow-2xl backdrop-blur-2xl ${
+            className={`dark-surface fixed inset-x-0 bottom-0 z-[100] bg-[#090d16]/95 text-[#e2e8f0] font-mono text-sm border-t border-indigo-500/30 shadow-2xl backdrop-blur-2xl ${
               isMobile ? "h-[100dvh] top-0 border-t-0" : "h-[380px]"
             }`}
           >
-            <div className="flex items-center justify-between px-4 py-2.5 bg-slate-900/90 border-b border-white/10 select-none">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-[#0f1624] border-b border-white/10 select-none">
               <div className="flex items-center gap-2">
-                <Terminal size={14} className="text-cyan-400" />
-                <span className="text-slate-300 font-semibold text-xs">
-                  devops-shell — bash (Cmd/Ctrl+K)
+                <Terminal size={14} className="text-indigo-400" />
+                <span className="text-[#cbd5e1] font-semibold text-xs">
+                  devops-shell — bash (` key)
                 </span>
               </div>
               <div className="flex items-center gap-3 text-slate-400">
@@ -369,8 +374,8 @@ export function DevOpsTerminal() {
             >
               {entries.map((item, idx) => (
                 <div key={idx}>
-                  <div className="flex items-center gap-2 text-slate-200 text-xs">
-                    <span className="text-cyan-400 font-bold">visitor@mg-cluster:~$</span>
+                  <div className="flex items-center gap-2 text-[#e2e8f0] text-xs">
+                    <span className="text-indigo-400 font-bold">visitor@mg-cluster:~$</span>
                     <span>{item.command}</span>
                   </div>
                   <div className="ml-4 mt-1 leading-relaxed">{item.output}</div>
@@ -378,7 +383,7 @@ export function DevOpsTerminal() {
               ))}
 
               <div className="flex items-center gap-2 pt-1 text-xs">
-                <span className="text-cyan-400 font-bold shrink-0">visitor@mg-cluster:~$</span>
+                <span className="text-indigo-400 font-bold shrink-0">visitor@mg-cluster:~$</span>
                 <form onSubmit={handleSubmit} className="flex-1">
                   <input
                     ref={inputRef}
@@ -388,7 +393,7 @@ export function DevOpsTerminal() {
                     onKeyDown={handleInputKeyDown}
                     aria-label="Terminal command input"
                     placeholder="type a command..."
-                    className="w-full bg-transparent border-none outline-none text-white focus:ring-0 caret-cyan-400 placeholder:text-slate-600"
+                    className="w-full bg-transparent border-none outline-none text-[#f1f5f9] focus:ring-0 caret-indigo-400 placeholder:text-[#64748b]"
                     autoComplete="off"
                     spellCheck={false}
                   />

@@ -76,15 +76,15 @@ export default function Preloader() {
           onClick={dismiss}
           role="status"
           aria-label="Loading portfolio"
-          className="fixed inset-0 z-[100] bg-slate-950/95 text-cyan-400 font-mono flex flex-col items-center justify-center p-4 backdrop-blur-xl cursor-pointer"
+          className="fixed inset-0 z-[100] bg-[#090d16]/95 text-indigo-400 font-mono flex flex-col items-center justify-center p-4 backdrop-blur-xl cursor-pointer"
         >
-          <div className="w-full max-w-lg bg-slate-900/80 border border-cyan-500/30 rounded-2xl shadow-2xl overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-2.5 bg-cyan-950/30 border-b border-cyan-500/20">
-              <div className="flex items-center gap-2 text-cyan-300">
+          <div className="w-full max-w-lg bg-[#0f1624]/95 border border-indigo-500/30 rounded-2xl shadow-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-[#131c2e] border-b border-indigo-500/20">
+              <div className="flex items-center gap-2 text-indigo-300">
                 <Terminal size={15} />
                 <span className="text-xs tracking-wider">ROOT@MG-CLUSTER:~/PORTFOLIO</span>
               </div>
-              <span className="text-[11px] text-slate-400">Click or Esc to skip</span>
+              <span className="text-[11px] text-[#94a3b8]">Click or Esc to skip</span>
             </div>
 
             <div className="p-5 space-y-2 min-h-[124px]">
@@ -95,8 +95,8 @@ export default function Preloader() {
                   animate={{ opacity: 1, x: 0 }}
                   className="flex items-center gap-2 text-xs sm:text-sm"
                 >
-                  <span className="text-indigo-400">➜</span>
-                  <span className="text-slate-100">{line}</span>
+                  <span className="text-blue-400">➜</span>
+                  <span className="text-[#f1f5f9]">{line}</span>
                   {index === BOOT_LINES.length - 1 && (
                     <CheckCircle2 size={14} className="text-emerald-400 ml-1" />
                   )}
@@ -105,13 +105,13 @@ export default function Preloader() {
             </div>
 
             <div className="px-5 pb-5">
-              <div className="flex justify-between text-[11px] uppercase mb-1.5 text-cyan-400/80">
+              <div className="flex justify-between text-[11px] uppercase mb-1.5 text-indigo-300/80">
                 <span>Cluster Boot</span>
                 <span>{Math.round(progress)}%</span>
               </div>
-              <div className="h-1 w-full bg-slate-800 rounded-full overflow-hidden">
+              <div className="h-1 w-full bg-[#1e293b] rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 transition-[width] duration-75"
+                  className="h-full bg-gradient-to-r from-indigo-500 via-blue-500 to-sky-400 transition-[width] duration-75"
                   style={{ width: `${progress}%` }}
                 />
               </div>
