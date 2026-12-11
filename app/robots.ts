@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/private/",
     },
-    sitemap: "https://muhammad-gamal-portfolio.vercel.app/sitemap.xml",
+    sitemap: "https://mgghatory.vercel.app/sitemap.xml",
   }
 }

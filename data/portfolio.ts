@@ -85,7 +85,7 @@ export const PROFILE = {
   github: "https://github.com/mujemi26",
   linkedin: "https://linkedin.com/in/mgghatory",
   cvUrl: "https://drive.google.com/file/d/1P9mB1bcsbkEInW5wHQmKrSW6qK8pz36X/view?usp=sharing",
-  siteUrl: "https://muhammad-gamal-portfolio.vercel.app",
+  siteUrl: "https://mgghatory.vercel.app",
   aboutParagraphs: [
     "As a proactive and solution-oriented DevOps Engineer, I specialize in building and maintaining robust CI/CD pipelines, implementing Infrastructure as Code, and operating cloud-native platforms across AWS, Azure, and on-premises Kubernetes clusters.",
     "My hands-on experience spans Kubernetes cluster provisioning, GitOps delivery with ArgoCD, containerization with Docker, automation with Terraform and Ansible, and full-stack observability with Prometheus and Grafana.",
