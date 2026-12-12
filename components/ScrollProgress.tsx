@@ -39,7 +39,7 @@ export function ScrollProgress() {
     <div
       ref={barRef}
       aria-hidden="true"
-      className="scroll-progress-bar bg-gradient-to-r from-indigo-600 via-blue-500 to-sky-400 dark:from-indigo-400 dark:via-blue-400 dark:to-sky-300"
+      className="scroll-progress-bar bg-gradient-to-r from-foreground via-emerald-600 to-emerald-500 dark:from-foreground dark:via-emerald-400 dark:to-emerald-300"
     />
   )
 }

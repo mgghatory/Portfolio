@@ -49,10 +49,10 @@ export function SealedSecretsVisualizer() {
   }
 
   return (
-    <div className="not-prose my-8 rounded-2xl border border-indigo-500/30 bg-card/85 backdrop-blur-xl shadow-xl overflow-hidden">
-      <div className="flex items-center justify-between px-5 py-3.5 bg-muted/50 border-b border-border/70">
+    <div className="not-prose my-8 rounded-2xl border liquid-glass overflow-hidden">
+      <div className="flex items-center justify-between px-5 py-3.5 bg-background/40 border-b border-border/70">
         <div className="flex items-center gap-2.5">
-          <Lock className="h-4 w-4 text-indigo-500" />
+          <Lock className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
           <span className="font-mono text-xs font-bold uppercase tracking-wider">
             Interactive Sealed Secrets Playground
           </span>
@@ -74,7 +74,7 @@ export function SealedSecretsVisualizer() {
                 setSecretKey(e.target.value.toUpperCase().replace(/\s+/g, "_"))
                 setStage("plain")
               }}
-              className="w-full rounded-lg border border-border bg-background/70 px-3 py-2 font-mono text-xs focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-border bg-background/70 px-3 py-2 font-mono text-xs focus:border-ring focus:outline-none"
             />
           </div>
           <div>
@@ -88,7 +88,7 @@ export function SealedSecretsVisualizer() {
                 setSecretValue(e.target.value)
                 setStage("plain")
               }}
-              className="w-full rounded-lg border border-border bg-background/70 px-3 py-2 font-mono text-xs focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-border bg-background/70 px-3 py-2 font-mono text-xs focus:border-ring focus:outline-none"
             />
           </div>
         </div>
@@ -144,17 +144,17 @@ spec:
             animate={{ scale: stage === "decrypted" ? 1.02 : 1 }}
             className={`min-w-0 rounded-xl border p-4 space-y-2 transition-colors ${
               stage === "decrypted"
-                ? "border-cyan-500/40 bg-cyan-500/5"
+                ? "border-emerald-600/45 bg-accent/60"
                 : "border-border bg-background/50 opacity-70"
             }`}
           >
             <div className="flex items-center justify-between text-xs font-mono">
-              <span className="font-bold text-cyan-500">3. In-Cluster Pod</span>
-              <span className="inline-flex items-center gap-1 text-[10px] text-cyan-500">
+              <span className="font-bold text-emerald-700 dark:text-emerald-400">3. In-Cluster Pod</span>
+              <span className="inline-flex items-center gap-1 text-[10px] text-emerald-700 dark:text-emerald-400">
                 <Unlock className="h-3 w-3" /> Private Key
               </span>
             </div>
-            <pre className="text-[11px] font-mono bg-slate-950 text-cyan-300 rounded-lg p-3 overflow-x-auto">
+            <pre className="text-[11px] font-mono bg-[#141413] text-emerald-300 rounded-lg p-3 overflow-x-auto">
 {stage === "decrypted"
   ? `ENV[${secretKey || "KEY"}] =\n  "${secretValue}"`
   : "# Waiting for controller\n# to unseal inside K8s..."}

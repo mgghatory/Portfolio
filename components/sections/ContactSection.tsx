@@ -32,27 +32,31 @@ export function ContactSection() {
   return (
     <OptimizedSection id="contact" className="py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-14">
-          <Badge variant="outline" className="font-mono text-xs mb-3">
-            {"// 05. CONTACT & DEPLOYMENT"}
-          </Badge>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
-            Get In Touch
-          </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <div className="inline-flex items-center gap-2 font-mono text-xs mb-3 text-muted-foreground">
+              <span className="text-emerald-700 dark:text-emerald-400 font-bold">05</span>
+              <span>/</span>
+              <span className="uppercase tracking-wider">Digital card &amp; contact</span>
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+              Get In Touch
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base text-muted-foreground max-w-md">
             Open to DevOps, Cloud Infrastructure, and SRE opportunities or architecture discussions.
           </p>
         </div>
 
         {/* Digital Business Card Centerpiece */}
-        <Card className="mb-10 border-border bg-card/70 backdrop-blur-xl p-5 sm:p-8">
+        <Card className="mb-10 liquid-glass-elevated p-5 sm:p-8">
           <div className="flex flex-col items-center text-center mb-6">
-            <Badge variant="outline" className="font-mono text-[11px] gap-1.5 mb-2">
-              <IdCard className="h-3.5 w-3.5 text-primary" />
+            <Badge variant="outline" className="font-mono text-[11px] gap-1.5 mb-2 rounded-full liquid-glass-pill">
+              <IdCard className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
               <span>DIGITAL INFRASTRUCTURE PASS</span>
             </Badge>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-lg">
-              Drag to spin 360°, click to flip between the cobalt-slate card and signature pass, or export a 3x high-DPI PNG.
+              Drag to spin 360°, click to flip between the mint card and &ldquo;Jimmy&rdquo; signature back, or export a PNG / vCard.
             </p>
           </div>
 
@@ -70,7 +74,7 @@ export function ContactSection() {
 
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-10 items-start">
           <div className="min-w-0 space-y-6">
-            <Card className="border-border bg-card/90 backdrop-blur-xl py-0 gap-0">
+            <Card className="liquid-glass py-0 gap-0">
               <CardContent className="p-5 sm:p-6 space-y-4">
                 <div className="flex items-center justify-between gap-3 min-w-0">
                   <div className="flex items-center gap-3.5 min-w-0">

@@ -51,7 +51,7 @@ function TimelineItem({ experience, index }: { experience: ExperienceItem; index
       </div>
 
       <div className="flex-1 w-full min-w-0 pl-10 pr-0 md:px-4">
-        <Card className="border-border hover:border-primary/50 transition-all duration-300 relative overflow-hidden group bg-card/90 backdrop-blur-xl gap-0 py-0">
+        <Card className="liquid-glass hover:border-primary/50 transition-all duration-300 relative overflow-hidden group gap-0 py-0">
           <div className="absolute top-3 right-3 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none">
             <GitCommit size={40} />
           </div>

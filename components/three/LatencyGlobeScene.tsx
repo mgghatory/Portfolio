@@ -286,7 +286,7 @@ function LatencyGlobeInner({ selectedRegionId, onSelectRegion }: LatencyGlobeSce
 function LatencyGlobeFallback() {
   return (
     <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-      <div className="text-xs font-mono uppercase tracking-widest text-cyan-500 mb-2">
+      <div className="text-xs font-mono uppercase tracking-widest text-emerald-700 dark:text-emerald-400 mb-2">
         Origin: Giza, EG (eg-central-1)
       </div>
       <div className="grid grid-cols-2 gap-2 w-full max-w-sm">

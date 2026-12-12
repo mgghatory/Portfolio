@@ -56,6 +56,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(PROFILE.siteUrl),
   alternates: {
     canonical: "/",
+    types: {
+      "text/plain": "/llms.txt",
+    },
+  },
+  other: {
+    "agent:endpoint": `${PROFILE.siteUrl}/api/cli`,
+    "llms:txt": `${PROFILE.siteUrl}/llms.txt`,
   },
   openGraph: {
     title: `${PROFILE.name} - ${PROFILE.role}`,
@@ -90,10 +97,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: "dark light",
+  colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f8fc" },
-    { media: "(prefers-color-scheme: dark)", color: "#090d16" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0e0d" },
   ],
 }
 
@@ -115,14 +122,14 @@ export default function RootLayout({
       className={`${inter.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
           <SoundProvider>
             <TooltipProvider delayDuration={200}>
               <SplashIntro />
               <DevOpsTerminal />
               <Navbar posts={navPosts} />
               {children}
-              <Toaster richColors position="bottom-right" />
+              <Toaster position="bottom-right" />
             </TooltipProvider>
           </SoundProvider>
         </ThemeProvider>

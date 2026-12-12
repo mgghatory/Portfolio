@@ -13,16 +13,17 @@ import {
 } from "motion/react"
 import { toPng } from "html-to-image"
 import { toast } from "sonner"
-import { Check, Download, Link2, Loader2, RefreshCw, RotateCw } from "lucide-react"
+import { Check, ContactRound, Download, Link2, Loader2, RotateCw, RefreshCw, Wallet } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { LiquidMetalButton } from "@/components/ui/liquid-metal-button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import {
   CompanionQrBadge,
   PlayfulCardBack,
   PlayfulCardFront,
 } from "@/components/business-card/PlayfulCardFaces"
-import { PROFILE } from "@/data/portfolio"
+import { EXPERIENCES, PROFILE } from "@/data/portfolio"
 
 function formatHostPath(url: string): string {
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "")
@@ -48,6 +49,7 @@ export function PlayfulBusinessCard() {
   const [isExporting, setIsExporting] = useState(false)
   const [exportSaved, setExportSaved] = useState(false)
   const [linkCopied, setLinkCopied] = useState(false)
+  const [walletBusy, setWalletBusy] = useState<"apple" | "google" | null>(null)
 
   useEffect(() => {
     setMounted(true)
@@ -80,8 +82,8 @@ export function PlayfulBusinessCard() {
 
   const glareX = useTransform(springX, [0, 1], [0, 100])
   const glareY = useTransform(springY, [0, 1], [0, 100])
-  const darkGlareBackground = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(99, 102, 241, 0.24), rgba(147, 197, 253, 0.14) 32%, transparent 64%)`
-  const lightGlareBackground = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.55), rgba(99, 102, 241, 0.12) 32%, transparent 64%)`
+  const darkGlareBackground = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(199, 235, 209, 0.25), rgba(255, 255, 255, 0.14) 32%, transparent 64%)`
+  const lightGlareBackground = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.55), rgba(199, 235, 209, 0.22) 32%, transparent 64%)`
   const glareBackground =
     cardTheme === "light" ? lightGlareBackground : darkGlareBackground
 
@@ -208,6 +210,82 @@ export function PlayfulBusinessCard() {
     }
   }
 
+  const handleDownloadVcf = () => {
+    const org = EXPERIENCES[0]?.company ?? ""
+    const title = EXPERIENCES[0]?.position ?? PROFILE.role
+    const vcf = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      `FN:${PROFILE.name}`,
+      org ? `ORG:${org}` : "",
+      `TITLE:${title}`,
+      `EMAIL;TYPE=INTERNET:${PROFILE.email}`,
+      `URL:${PROFILE.siteUrl}`,
+      `ADR;TYPE=WORK:;;${PROFILE.location};;;;`,
+      `X-SOCIALPROFILE;type=github:${PROFILE.github}`,
+      `X-SOCIALPROFILE;type=linkedin:${PROFILE.linkedin}`,
+      `NOTE:${PROFILE.tagline}`,
+      "END:VCARD",
+    ]
+      .filter(Boolean)
+      .join("\r\n")
+
+    const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement("a")
+    link.href = url
+    link.download = "muhammad-gamal.vcf"
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+    toast.success(`Downloaded vCard (${PROFILE.name})`)
+  }
+
+  const handleWalletPass = async (provider: "apple" | "google") => {
+    if (walletBusy) return
+    setWalletBusy(provider)
+    try {
+      const res = await fetch(`/api/wallet/${provider}`)
+      const contentType = res.headers.get("content-type") ?? ""
+
+      if (res.ok && contentType.includes("application/vnd.apple.pkpass")) {
+        const blob = await res.blob()
+        const url = URL.createObjectURL(blob)
+        const link = document.createElement("a")
+        link.href = url
+        link.download = "muhammad-gamal.pkpass"
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+        URL.revokeObjectURL(url)
+        toast.success("Apple Wallet pass downloaded")
+        return
+      }
+
+      const data = (await res.json().catch(() => null)) as
+        | { saveUrl?: string; error?: string; fallback?: string }
+        | null
+
+      if (res.ok && data?.saveUrl) {
+        window.open(data.saveUrl, "_blank", "noopener,noreferrer")
+        return
+      }
+
+      toast.info(
+        data?.error ??
+          `${provider === "apple" ? "Apple" : "Google"} Wallet signing is not configured yet. Use Download vCard (.vcf) instead.`,
+        {
+          description: data?.fallback,
+        },
+      )
+    } catch {
+      toast.error(`Unable to reach ${provider === "apple" ? "Apple" : "Google"} Wallet endpoint`)
+    } finally {
+      setWalletBusy(null)
+    }
+  }
+
   return (
     <div className="flex flex-col items-center gap-5 w-full min-w-0">
       {/* 3D Interactive Mint & Forest-Green Card */}
@@ -299,7 +377,7 @@ export function PlayfulBusinessCard() {
 
       {/* Companion QR Code + Action Pill Controls */}
       <div className="w-full max-w-[480px] space-y-3">
-        <div className="rounded-2xl border border-border bg-card/85 backdrop-blur-md p-3 flex items-center gap-3.5 shadow-xs">
+        <div className="rounded-2xl border liquid-glass-pill p-3 flex items-center gap-3.5">
           <CompanionQrBadge />
 
           <div className="min-w-0 flex-1 space-y-1">
@@ -323,12 +401,12 @@ export function PlayfulBusinessCard() {
         <div className="flex flex-wrap items-center justify-center gap-2">
           <Tooltip>
             <TooltipTrigger asChild>
-              <Button
+              <LiquidMetalButton
                 type="button"
-                size="sm"
+                size="md"
                 disabled={isExporting}
                 onClick={handleDownloadPng}
-                className="rounded-full font-mono text-xs px-4 gap-1.5"
+                className="font-mono text-xs px-4 gap-1.5"
               >
                 {isExporting ? (
                   <>
@@ -346,7 +424,7 @@ export function PlayfulBusinessCard() {
                     <span>Download PNG</span>
                   </>
                 )}
-              </Button>
+              </LiquidMetalButton>
             </TooltipTrigger>
             <TooltipContent>
               Save crisp 3x PNG ({activeSide} side)
@@ -362,12 +440,12 @@ export function PlayfulBusinessCard() {
                 onClick={handleFlip}
                 className="rounded-full font-mono text-xs px-3.5 gap-1.5"
               >
-                <RotateCw className="h-3.5 w-3.5 text-primary" />
+                <RotateCw className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>Flip</span>
               </Button>
             </TooltipTrigger>
             <TooltipContent>
-              Flip to {activeSide === "front" ? "Jimmy signature back" : "front side"}
+              Flip to {activeSide === "front" ? "Jimmy forest-green back" : "mint front"}
             </TooltipContent>
           </Tooltip>
 
@@ -380,7 +458,7 @@ export function PlayfulBusinessCard() {
                 onClick={handleFullSpin}
                 className="rounded-full font-mono text-xs px-3.5 gap-1.5"
               >
-                <RefreshCw className="h-3.5 w-3.5 text-primary" />
+                <RefreshCw className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
                 <span>360° Spin</span>
               </Button>
             </TooltipTrigger>
@@ -393,8 +471,24 @@ export function PlayfulBusinessCard() {
                 type="button"
                 variant="outline"
                 size="sm"
+                onClick={handleDownloadVcf}
+                className="rounded-full font-mono text-xs px-3.5 gap-1.5 liquid-glass-pill"
+              >
+                <ContactRound className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
+                <span>vCard</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Download .vcf contact card</TooltipContent>
+          </Tooltip>
+
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
                 onClick={handleCopyLink}
-                className="rounded-full font-mono text-xs px-3.5 gap-1.5"
+                className="rounded-full font-mono text-xs px-3.5 gap-1.5 liquid-glass-pill"
               >
                 {linkCopied ? (
                   <>
@@ -410,6 +504,43 @@ export function PlayfulBusinessCard() {
               </Button>
             </TooltipTrigger>
             <TooltipContent>Copy shareable /card URL</TooltipContent>
+          </Tooltip>
+        </div>
+
+        {/* Apple & Google Wallet Actions */}
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                disabled={walletBusy === "apple"}
+                onClick={() => handleWalletPass("apple")}
+                className="h-8 rounded-full border border-border/70 liquid-glass-pill font-mono text-[11px] px-3 gap-1.5 text-muted-foreground hover:text-foreground"
+              >
+                <Wallet className="h-3 w-3 text-emerald-700 dark:text-emerald-400" />
+                <span>{walletBusy === "apple" ? "Preparing..." : "Apple Wallet"}</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Add to Apple Wallet (.pkpass)</TooltipContent>
+          </Tooltip>
+
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                disabled={walletBusy === "google"}
+                onClick={() => handleWalletPass("google")}
+                className="h-8 rounded-full border border-border/70 liquid-glass-pill font-mono text-[11px] px-3 gap-1.5 text-muted-foreground hover:text-foreground"
+              >
+                <Wallet className="h-3 w-3 text-emerald-700 dark:text-emerald-400" />
+                <span>{walletBusy === "google" ? "Preparing..." : "Google Wallet"}</span>
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Save to Google Wallet</TooltipContent>
           </Tooltip>
         </div>
       </div>

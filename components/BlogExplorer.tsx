@@ -59,7 +59,7 @@ export function BlogExplorer({ posts }: { posts: BlogPostMeta[] }) {
       />
 
       <div className="relative z-10">
-        <nav className="border-b border-border bg-background/80 backdrop-blur-xl sticky top-0 z-50">
+        <nav className="border-b liquid-glass-elevated sticky top-0 z-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
             <Button variant="ghost" size="sm" className="group" asChild>
               <Link href="/">
@@ -119,7 +119,7 @@ export function BlogExplorer({ posts }: { posts: BlogPostMeta[] }) {
         </section>
 
         <section className="sticky top-20 z-40 px-4 mb-10">
-          <Card className="max-w-3xl mx-auto bg-card/90 backdrop-blur-xl border-border p-2.5 shadow-lg gap-0">
+          <Card className="max-w-3xl mx-auto liquid-glass-elevated p-2.5 gap-0">
             <div className="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />

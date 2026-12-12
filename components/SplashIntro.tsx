@@ -3,19 +3,28 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Sparkles, Volume2, VolumeX, X } from "lucide-react";
+import { CornerDownLeft, Sparkles, VolumeX, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
 import { useUiSound } from "@/components/SoundProvider";
-import { PROFILE } from "@/data/portfolio";
+import {
+  CERTIFICATIONS,
+  PROFILE,
+  PROJECTS,
+  SKILL_CATEGORIES,
+} from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
 type SplashPhase = "idle" | "awaiting-gesture" | "playing" | "exiting";
 
 const SESSION_KEY = "mg-splash-seen";
 const AUDIO_SRC = "/audio/splash-intro.mp3";
+const TYPED_COMMAND = "$ npx start @muhammadgamal";
 const VISUAL_HOLD_MS = 3650;
 const EXIT_SETTLE_MS = 720;
+
+const TOTAL_TOOLS = Object.values(SKILL_CATEGORIES).flat().length;
 
 const WAVEFORM_BARS = [
   { delay: 0.0, peak: 18 },
@@ -28,10 +37,11 @@ const WAVEFORM_BARS = [
 export function SplashIntro() {
   const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
-  const { soundEnabled, mounted: soundMounted } = useUiSound();
+  const { soundEnabled, mounted: soundMounted, setSoundEnabled } = useUiSound();
 
   const [phase, setPhase] = useState<SplashPhase>("idle");
   const [mutedDuringPlay, setMutedDuringPlay] = useState(false);
+  const [typedLength, setTypedLength] = useState(TYPED_COMMAND.length);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const holdTimerRef = useRef<number | null>(null);
@@ -72,7 +82,7 @@ export function SplashIntro() {
     clearTimers();
     setPhase("playing");
 
-    // Dissolve visual overlay at 3.65s so the 4.35s-6.03s audio tail fades out over the Hero
+    // Dissolve visual overlay at 3.65s so the 4.35s-6.03s audio tail fades out over Hero
     holdTimerRef.current = window.setTimeout(() => {
       setPhase("exiting");
       exitTimerRef.current = window.setTimeout(() => {
@@ -115,6 +125,26 @@ export function SplashIntro() {
     }
     startPlayingVisuals();
   }, [getAudio, markSeen, soundEnabled, startPlayingVisuals]);
+
+  // Typewriter command reveal when waiting on the intro terminal
+  useEffect(() => {
+    if (phase !== "awaiting-gesture") return;
+    if (prefersReducedMotion) {
+      setTypedLength(TYPED_COMMAND.length);
+      return;
+    }
+    setTypedLength(0);
+    const id = window.setInterval(() => {
+      setTypedLength((prev) => {
+        if (prev >= TYPED_COMMAND.length) {
+          window.clearInterval(id);
+          return prev;
+        }
+        return prev + 1;
+      });
+    }, 34);
+    return () => window.clearInterval(id);
+  }, [phase, prefersReducedMotion]);
 
   // Initial mount trigger (once per session on '/', or forced via ?intro=1)
   useEffect(() => {
@@ -165,7 +195,6 @@ export function SplashIntro() {
           startPlayingVisuals();
         })
         .catch(() => {
-          // Browser blocked unprompted autoplay -> present crisp interactive entry screen
           setPhase("awaiting-gesture");
         });
     } else {
@@ -183,7 +212,7 @@ export function SplashIntro() {
     startPlayingVisuals,
   ]);
 
-  // Listen for Command Palette "Replay Intro" event
+  // Listen for Footer / Menu "Replay Intro" ($ npx start @muhammadgamal)
   useEffect(() => {
     const onReplay = () => {
       if (prefersReducedMotion) return;
@@ -235,12 +264,9 @@ export function SplashIntro() {
     };
   }, [phase]);
 
-  // Clean up timers on unmount (do NOT pause audio so tail completes if layout updates)
   useEffect(() => {
     return () => clearTimers();
   }, [clearTimers]);
-
-  const isOverlayOpen = phase === "awaiting-gesture" || phase === "playing";
 
   return (
     <AnimatePresence>
@@ -249,92 +275,119 @@ export function SplashIntro() {
           key="splash-gate"
           role="dialog"
           aria-modal="true"
-          aria-label="Portfolio audio introduction"
+          aria-label="Interactive DevOps Intro Terminal"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.25 } }}
-          onClick={handleEnterWithAudio}
-          className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center overflow-hidden px-6 select-none cursor-pointer"
+          exit={{ opacity: 0, transition: { duration: 0.22 } }}
+          className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center overflow-hidden px-4 sm:px-6 select-none"
         >
-          {/* Ambient glow & grid */}
+          {/* Subtle diffused prismatic liquid-chrome ambient aura behind terminal */}
           <div
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:48px_48px] opacity-25"
             aria-hidden="true"
+            className="pointer-events-none absolute h-[340px] w-[420px] sm:h-[440px] sm:w-[620px] rounded-full opacity-25 dark:opacity-20 blur-[90px]"
+            style={{
+              background:
+                "conic-gradient(from 90deg, rgba(56,189,248,0.45), rgba(192,132,252,0.45), rgba(253,230,138,0.35), rgba(110,231,183,0.45), rgba(56,189,248,0.45))",
+            }}
           />
-          <div
-            className="pointer-events-none absolute h-[380px] w-[380px] sm:h-[520px] sm:w-[520px] rounded-full bg-primary/15 dark:bg-primary/20 blur-[120px]"
-            aria-hidden="true"
-          />
 
-          {/* Top-right Skip button */}
-          <div className="absolute top-5 right-5 z-20">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleSkip();
-              }}
-              className="rounded-xl gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground"
-            >
-              Skip
-              <X className="h-3.5 w-3.5" />
-            </Button>
-          </div>
+          {/* Centered adamperlis.com-inspired Morphing Liquid-Chrome Terminal */}
+          <div className="relative z-10 w-full max-w-lg rounded-[1.5rem] p-[2px] overflow-hidden shadow-[0_30px_80px_-24px_rgba(0,0,0,0.24)]">
+            <span aria-hidden="true" className="liquid-metal-ring opacity-75" />
 
-          <div className="relative z-10 flex flex-col items-center text-center max-w-md space-y-6">
-            <Badge
-              variant="outline"
-              className="rounded-full px-3 py-1 font-mono text-[11px] border-border bg-card/80 backdrop-blur-md gap-2"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              {PROFILE.cloudRegion} · ready
-            </Badge>
+            <div className="relative z-10 rounded-[calc(1.5rem-2px)] bg-card/95 backdrop-blur-2xl overflow-hidden border border-white/40 dark:border-white/10">
+              {/* macOS Window Chrome */}
+              <div className="flex items-center justify-between px-4 py-3 border-b border-border/80 bg-muted/40">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/85" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/85" />
+                </div>
+                <span className="font-mono text-xs text-muted-foreground">
+                  muhammad@gamal ~ zsh
+                </span>
+                <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-400">
+                  {PROFILE.cloudRegion}
+                </span>
+              </div>
 
-            {/* Breathing Monogram */}
-            <div className="relative flex items-center justify-center">
-              <motion.div
-                animate={{ scale: [1, 1.18, 1], opacity: [0.45, 0.15, 0.45] }}
-                transition={{
-                  duration: 2.6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="absolute inset-0 rounded-2xl bg-primary/30 blur-md"
-                aria-hidden="true"
-              />
-              <div className="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white font-mono font-bold text-2xl shadow-2xl ring-1 ring-white/20 flex items-center justify-center">
-                {PROFILE.initials}
+              {/* Typed Command Body */}
+              <div className="p-5 sm:p-6 font-mono text-xs sm:text-sm space-y-2 text-left min-h-[126px]">
+                <div className="text-muted-foreground">
+                  # best with sound on
+                </div>
+                <div className="text-foreground font-medium flex items-center">
+                  <span className="text-muted-foreground mr-2">~</span>
+                  <span>{TYPED_COMMAND.slice(0, typedLength)}</span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block w-2 h-4 ml-1 bg-foreground animate-pulse"
+                  />
+                </div>
+              </div>
+
+              {/* Frosted Run Prompt Bar */}
+              <div className="px-4 py-3 border-t border-border/80 bg-background/75 backdrop-blur-md flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs font-mono text-muted-foreground">
+                  Press <kbd className="px-1.5 py-0.5 rounded bg-secondary text-foreground text-[11px]">return ⏎</kbd> to run
+                </span>
+
+                <LiquidMetalButton
+                  type="button"
+                  size="sm"
+                  onClick={handleEnterWithAudio}
+                  className="gap-1.5 font-mono"
+                >
+                  <span>Run</span>
+                  <CornerDownLeft className="h-3.5 w-3.5" />
+                </LiquidMetalButton>
               </div>
             </div>
+          </div>
 
-            <div className="space-y-1.5">
-              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                {PROFILE.name}
-              </h2>
-              <p className="font-mono text-xs sm:text-sm text-muted-foreground">
-                {PROFILE.role}
-              </p>
+          {/* Floating Bottom Controls: Sound On/Off Pill & Skip intro */}
+          <div className="fixed bottom-6 inset-x-0 z-20 px-5 flex items-center justify-center sm:justify-between max-w-5xl mx-auto">
+            <span className="hidden sm:block w-20" aria-hidden="true" />
+
+            <div className="inline-flex items-center gap-1 rounded-full border border-black/[0.06] dark:border-white/[0.1] bg-white/85 dark:bg-[#181816]/85 backdrop-blur-xl px-2 py-1 shadow-[0_8px_24px_-12px_rgba(0,0,0,0.22)]">
+              <span className="font-mono text-xs text-muted-foreground px-2">
+                Sound
+              </span>
+              <button
+                type="button"
+                aria-pressed={soundEnabled}
+                onClick={() => setSoundEnabled(true)}
+                className={cn(
+                  "rounded-full px-2.5 py-0.5 text-xs font-mono transition-colors",
+                  soundEnabled
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                On
+              </button>
+              <button
+                type="button"
+                aria-pressed={!soundEnabled}
+                onClick={() => setSoundEnabled(false)}
+                className={cn(
+                  "rounded-full px-2.5 py-0.5 text-xs font-mono transition-colors",
+                  !soundEnabled
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                Off
+              </button>
             </div>
 
-            <Button
+            <button
               type="button"
-              size="lg"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleEnterWithAudio();
-              }}
-              className="rounded-full px-7 h-11 gap-2.5 shadow-lg shadow-primary/25 font-medium"
+              onClick={handleSkip}
+              className="fixed bottom-6 right-5 sm:static font-mono text-xs text-muted-foreground hover:text-foreground transition-colors px-2 py-1"
             >
-              <Volume2 className="h-4 w-4" />
-              Enter Experience
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-
-            <p className="text-[11px] font-mono text-muted-foreground/80">
-              Click anywhere or press Enter for audio intro
-            </p>
+              Skip intro
+            </button>
           </div>
         </motion.div>
       )}
@@ -354,16 +407,16 @@ export function SplashIntro() {
           }}
           className="fixed inset-0 z-[100] bg-background flex flex-col items-center justify-center overflow-hidden px-6 select-none"
         >
-          {/* Architectural grid + expanding cobalt glow */}
+          {/* Architectural grid + subtle emerald ambient glow */}
           <div
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:48px_48px] opacity-25"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:48px_48px] opacity-30"
             aria-hidden="true"
           />
           <motion.div
-            initial={{ scale: 0.55, opacity: 0.15 }}
-            animate={{ scale: 1.15, opacity: 0.3 }}
+            initial={{ scale: 0.55, opacity: 0.12 }}
+            animate={{ scale: 1.15, opacity: 0.24 }}
             transition={{ duration: 3.4, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute h-[420px] w-[420px] sm:h-[580px] sm:w-[580px] rounded-full bg-primary/25 blur-[130px]"
+            className="pointer-events-none absolute h-[420px] w-[420px] sm:h-[580px] sm:w-[580px] rounded-full bg-emerald-500/20 blur-[130px]"
             aria-hidden="true"
           />
 
@@ -372,20 +425,20 @@ export function SplashIntro() {
             initial={{ scaleX: 0, opacity: 0 }}
             animate={{ scaleX: 1, opacity: [0, 0.9, 0.35] }}
             transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute inset-x-0 mx-auto w-full max-w-2xl h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent"
+            className="pointer-events-none absolute inset-x-0 mx-auto w-full max-w-2xl h-px bg-gradient-to-r from-transparent via-emerald-600/70 dark:via-emerald-400/70 to-transparent"
             aria-hidden="true"
           />
 
-          {/* Top-right Skip button */}
-          <div className="absolute top-5 right-5 z-20">
+          {/* Bottom-right Skip button matching adamperlis.com */}
+          <div className="fixed bottom-6 right-5 z-20">
             <Button
               type="button"
               variant="ghost"
               size="sm"
               onClick={handleSkip}
-              className="rounded-xl gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground"
+              className="rounded-full gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground"
             >
-              Skip
+              Skip intro
               <X className="h-3.5 w-3.5" />
             </Button>
           </div>
@@ -400,16 +453,15 @@ export function SplashIntro() {
             >
               <Badge
                 variant="outline"
-                className="rounded-full px-3 py-1 font-mono text-[11px] border-border bg-card/80 backdrop-blur-md gap-2"
+                className="rounded-full px-3 py-1 font-mono text-[11px] liquid-glass-pill gap-2"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                {PROFILE.cloudRegion} · cluster ready
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400 animate-pulse" />
+                {PROFILE.cloudRegion} · ✔ {PROJECTS.length} systems · {TOTAL_TOOLS} tools · {CERTIFICATIONS.length} certs
               </Badge>
             </motion.div>
 
             {/* Orbital rings + MG Monogram + Impact ring */}
             <div className="relative flex items-center justify-center w-48 h-48 sm:w-56 sm:h-56">
-              {/* Dual concentric SVG orbital rings (0.0s-1.4s) */}
               <svg
                 viewBox="0 0 220 220"
                 className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
@@ -417,14 +469,14 @@ export function SplashIntro() {
               >
                 <defs>
                   <linearGradient
-                    id="splash-cobalt-grad"
+                    id="splash-editorial-grad"
                     x1="0%"
                     y1="0%"
                     x2="100%"
                     y2="100%"
                   >
-                    <stop offset="0%" stopColor="#6366F1" />
-                    <stop offset="100%" stopColor="#3B82F6" />
+                    <stop offset="0%" stopColor="#15803D" />
+                    <stop offset="100%" stopColor="#4ADE80" />
                   </linearGradient>
                 </defs>
                 <motion.circle
@@ -432,7 +484,7 @@ export function SplashIntro() {
                   cy="110"
                   r="98"
                   fill="none"
-                  stroke="url(#splash-cobalt-grad)"
+                  stroke="url(#splash-editorial-grad)"
                   strokeOpacity="0.45"
                   strokeWidth="1.25"
                   initial={{ pathLength: 0, opacity: 0 }}
@@ -447,7 +499,7 @@ export function SplashIntro() {
                   cy="110"
                   r="76"
                   fill="none"
-                  stroke="url(#splash-cobalt-grad)"
+                  stroke="url(#splash-editorial-grad)"
                   strokeOpacity="0.3"
                   strokeWidth="1"
                   strokeDasharray="4 6"
@@ -470,11 +522,11 @@ export function SplashIntro() {
                   duration: 1.1,
                   ease: "easeOut",
                 }}
-                className="pointer-events-none absolute w-24 h-24 rounded-full border border-primary/70"
+                className="pointer-events-none absolute w-24 h-24 rounded-full border border-emerald-600/70 dark:border-emerald-400/70"
                 aria-hidden="true"
               />
 
-              {/* Phase 2 (0.9s): MG Cobalt-Indigo Glass Monogram */}
+              {/* Phase 2 (0.9s): MG Editorial Glass Monogram */}
               <motion.div
                 initial={{ scale: 0.78, opacity: 0, filter: "blur(8px)" }}
                 animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
@@ -483,7 +535,7 @@ export function SplashIntro() {
                   duration: 0.9,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white font-mono font-bold text-2xl sm:text-3xl shadow-2xl ring-1 ring-white/25 flex items-center justify-center overflow-hidden"
+                className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-primary text-primary-foreground font-mono font-bold text-2xl sm:text-3xl shadow-2xl ring-1 ring-border flex items-center justify-center overflow-hidden"
               >
                 <span className="relative z-10">{PROFILE.initials}</span>
 
@@ -507,12 +559,12 @@ export function SplashIntro() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.5 }}
-              className="mt-2 mb-6 inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/75 backdrop-blur-md px-3 py-1.5"
+              className="mt-2 mb-6 inline-flex items-center gap-2 rounded-full border border-border/80 liquid-glass-pill px-3 py-1.5"
             >
               {mutedDuringPlay ? (
                 <VolumeX className="h-3.5 w-3.5 text-muted-foreground" />
               ) : (
-                <Sparkles className="h-3.5 w-3.5 text-primary" />
+                <Sparkles className="h-3.5 w-3.5 text-emerald-700 dark:text-emerald-400" />
               )}
               <div className="flex items-center gap-1 h-4" aria-hidden="true">
                 {WAVEFORM_BARS.map((bar, idx) => (
@@ -536,7 +588,9 @@ export function SplashIntro() {
                     }
                     className={cn(
                       "w-[3px] rounded-full",
-                      mutedDuringPlay ? "bg-muted-foreground/50" : "bg-primary"
+                      mutedDuringPlay
+                        ? "bg-muted-foreground/50"
+                        : "bg-emerald-600 dark:bg-emerald-400"
                     )}
                   />
                 ))}
@@ -588,17 +642,14 @@ export function SplashIntro() {
                   duration: 3.3,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="h-full w-full origin-left bg-gradient-to-r from-indigo-500 to-blue-500"
+                className="h-full w-full origin-left bg-gradient-to-r from-foreground via-emerald-600 to-emerald-500"
               />
             </div>
           </div>
 
-          {/* Keep aria status polite while visible */}
-          {isOverlayOpen && (
-            <span className="sr-only" aria-live="polite">
-              Loading portfolio for {PROFILE.name}
-            </span>
-          )}
+          <span className="sr-only" aria-live="polite">
+            Loading portfolio for {PROFILE.name}
+          </span>
         </motion.div>
       )}
     </AnimatePresence>

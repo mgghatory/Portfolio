@@ -42,10 +42,10 @@ export function DevOpsLifecycle() {
           transition={{ duration: 0.65 }}
           className="text-center mb-12"
         >
-          <div className="inline-flex items-center gap-2 mb-4 px-3.5 py-1 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-mono font-semibold border border-cyan-500/20">
+          <div className="inline-flex items-center gap-2 mb-4 px-3.5 py-1 rounded-full liquid-glass-pill border text-emerald-700 dark:text-emerald-400 text-xs font-mono font-semibold">
             END-TO-END 3D PIPELINE
           </div>
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-500 dark:from-cyan-400 dark:via-blue-400 dark:to-indigo-400">
+          <h2 className="font-display text-3xl md:text-5xl font-bold mb-4 text-foreground tracking-tight">
             DevOps Lifecycle
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
@@ -70,7 +70,7 @@ export function DevOpsLifecycle() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.2 }}
-                  className="mt-4 rounded-2xl border border-border/70 bg-card/80 backdrop-blur-xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 shadow-lg"
+                  className="mt-4 rounded-2xl border liquid-glass p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4"
                 >
                   <div className="flex items-start gap-4">
                     <div
@@ -135,7 +135,7 @@ export function DevOpsLifecycle() {
 
         {/* Mobile Vertical Timeline */}
         <div className="md:hidden relative px-2">
-          <div className="absolute left-8 top-4 bottom-4 w-0.5 bg-gradient-to-b from-blue-500/30 via-indigo-500/30 to-cyan-500/30" />
+          <div className="absolute left-8 top-4 bottom-4 w-0.5 bg-gradient-to-b from-foreground/20 via-emerald-600/35 to-foreground/20 dark:via-emerald-400/35" />
           <div className="space-y-6">
             {DEVOPS_STAGES.map((stage, index) => {
               const Icon = STAGE_ICONS[stage.id] ?? Workflow

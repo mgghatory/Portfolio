@@ -29,7 +29,7 @@ export function BlogCard({ post, index }: BlogCardProps) {
       viewport={{ once: true }}
       className="group relative h-full"
     >
-      <Card className="@container h-full bg-card/90 backdrop-blur-md border-border overflow-hidden hover:border-primary/50 transition-all duration-300 flex flex-col gap-0 py-0">
+      <Card className="@container h-full liquid-glass overflow-hidden hover:border-primary/50 hover:-translate-y-0.5 transition-all duration-300 flex flex-col gap-0 py-0">
         <div
           className="relative h-48 overflow-hidden border-b border-border bg-slate-100 dark:bg-slate-200/95"
           style={{ viewTransitionName: `blog-cover-${post.slug}` }}
@@ -89,7 +89,7 @@ export function BlogCard({ post, index }: BlogCardProps) {
 
         <Separator />
 
-        <CardFooter className="p-4 flex items-center justify-between bg-muted/20 relative z-20">
+        <CardFooter className="p-4 flex items-center justify-between bg-background/25 relative z-20">
           <div className="flex flex-wrap gap-1.5">
             {post.tags.slice(1, 3).map((tag) => (
               <Badge key={tag} variant="outline" className="text-[11px] font-mono">

@@ -87,7 +87,7 @@ export function SharePopup({ isOpen, onClose, title, url, excerpt }: SharePopupP
     {
       name: "Email",
       icon: Mail,
-      accent: "text-indigo-500",
+      accent: "text-emerald-700 dark:text-emerald-400",
       onClick: () => {
         window.open(
           `mailto:?subject=${encodeURIComponent(`Read: ${title}`)}&body=${encodeURIComponent(`${title}\n${url}`)}`,
@@ -99,9 +99,9 @@ export function SharePopup({ isOpen, onClose, title, url, excerpt }: SharePopupP
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="w-[94vw] max-w-md rounded-2xl border border-border bg-card/95 backdrop-blur-2xl p-6 shadow-2xl overscroll-contain">
+      <DialogContent className="w-[94vw] max-w-md rounded-2xl border liquid-glass-elevated p-6 overscroll-contain">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-2.5 text-cyan-500">
+          <div className="rounded-xl border border-emerald-600/30 bg-accent p-2.5 text-accent-foreground">
             <Share2 className="h-5 w-5" />
           </div>
           <div>

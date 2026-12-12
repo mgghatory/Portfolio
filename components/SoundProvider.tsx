@@ -11,6 +11,8 @@ interface SoundContextValue {
   playSwitchOn: () => void
   playSwitchOff: () => void
   playTick: () => void
+  playDialDetent: () => void
+  playGlassTap: () => void
   playChaosAlert: () => void
   playHealChime: () => void
   playKudos: (step?: number) => void
@@ -27,6 +29,8 @@ const SoundContext = createContext<SoundContextValue>({
   playSwitchOn: NOOP,
   playSwitchOff: NOOP,
   playTick: NOOP,
+  playDialDetent: NOOP,
+  playGlassTap: NOOP,
   playChaosAlert: NOOP,
   playHealChime: NOOP,
   playKudos: NOOP,
@@ -166,6 +170,14 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
     playTone(880, 620, 0.02, "square", 0.018)
   }, [playTone])
 
+  const playDialDetent = useCallback(() => {
+    playTone(980, 440, 0.014, "triangle", 0.022)
+  }, [playTone])
+
+  const playGlassTap = useCallback(() => {
+    playTone(520, 760, 0.03, "sine", 0.026)
+  }, [playTone])
+
   const playChaosAlert = useCallback(() => {
     playTone(220, 150, 0.14, "sawtooth", 0.032, 0)
     playTone(190, 130, 0.14, "sawtooth", 0.032, 0.16)
@@ -196,6 +208,8 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
         playSwitchOn,
         playSwitchOff,
         playTick,
+        playDialDetent,
+        playGlassTap,
         playChaosAlert,
         playHealChime,
         playKudos,

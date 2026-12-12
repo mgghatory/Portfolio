@@ -261,8 +261,8 @@ function HeroClusterInner() {
 function HeroFallback() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <div className="absolute -top-24 left-1/4 h-[460px] w-[460px] rounded-full bg-cyan-500/15 dark:bg-cyan-500/20 blur-[120px]" />
-      <div className="absolute -bottom-24 right-1/4 h-[520px] w-[520px] rounded-full bg-indigo-500/15 dark:bg-indigo-600/20 blur-[130px]" />
+      <div className="absolute -top-24 left-1/4 h-[460px] w-[460px] rounded-full bg-emerald-500/10 dark:bg-emerald-500/15 blur-[120px]" />
+      <div className="absolute -bottom-24 right-1/4 h-[520px] w-[520px] rounded-full bg-stone-400/10 dark:bg-stone-500/10 blur-[130px]" />
       <div
         className="absolute inset-0 opacity-[0.06] dark:opacity-[0.08]"
         style={{

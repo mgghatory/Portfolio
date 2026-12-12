@@ -33,7 +33,7 @@ export function BusinessCardFront({ compact = false, className }: CardFaceProps)
         className="absolute inset-0 pointer-events-none opacity-[0.14] dark:opacity-[0.18]"
         style={{
           backgroundImage:
-            "radial-gradient(circle at 1px 1px, hsl(var(--muted-foreground)) 1px, transparent 0)",
+            "radial-gradient(circle at 1px 1px, var(--muted-foreground) 1px, transparent 0)",
           backgroundSize: "18px 18px",
         }}
       />
@@ -146,7 +146,7 @@ export function BusinessCardBack({ compact = false, className }: CardFaceProps) 
         className="absolute inset-0 pointer-events-none opacity-[0.06] dark:opacity-[0.09]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--foreground)) 1px, transparent 1px)",
+            "linear-gradient(to right, var(--foreground) 1px, transparent 1px), linear-gradient(to bottom, var(--foreground) 1px, transparent 1px)",
           backgroundSize: "24px 24px",
         }}
       />

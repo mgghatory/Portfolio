@@ -159,7 +159,7 @@ export function DevOpsShowcaseSection() {
   }
 
   return (
-    <OptimizedSection className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/35">
+    <OptimizedSection id="blueprints" className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/35">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-mono font-semibold border border-primary/20 mb-4">
@@ -232,19 +232,19 @@ export function DevOpsShowcaseSection() {
             </div>
 
             {/* Interactive Console Window */}
-            <div className="dark-surface min-w-0 w-full rounded-2xl bg-[#090d16] border border-border shadow-2xl overflow-hidden font-mono text-xs sm:text-sm text-[#f1f5f9]">
-              <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-3 bg-[#0f1624] border-b border-border/80">
+            <div className="dark-surface min-w-0 w-full rounded-2xl bg-[#141413] border border-[#2B2A27] shadow-2xl overflow-hidden font-mono text-xs sm:text-sm text-[#F5F3EE]">
+              <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-3 bg-[#1C1C1A] border-b border-[#2B2A27]">
                 <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
                   <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-500/80 shrink-0" />
                   <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-500/80 shrink-0" />
                   <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-500/80 shrink-0" />
-                  <span className="ml-1 sm:ml-2 text-[#94a3b8] text-xs truncate">{current.filename}</span>
+                  <span className="ml-1 sm:ml-2 text-[#9E9A90] text-xs truncate">{current.filename}</span>
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={rerunSimulation}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 text-xs transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 text-xs transition-colors"
                   >
                     <Play className="h-3 w-3" />
                     Run
@@ -252,7 +252,7 @@ export function DevOpsShowcaseSection() {
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-[#cbd5e1] text-xs transition-colors"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/10 text-[#F5F3EE] text-xs transition-colors"
                   >
                     {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
                     {copied ? "Copied" : "Copy"}
@@ -260,12 +260,12 @@ export function DevOpsShowcaseSection() {
                 </div>
               </div>
 
-              <pre className="p-5 overflow-x-auto text-xs leading-relaxed text-[#e2e8f0] border-b border-border/80">
+              <pre className="p-5 overflow-x-auto text-xs leading-relaxed text-[#F5F3EE] border-b border-[#2B2A27]">
                 <code>{current.code}</code>
               </pre>
 
-              <div className="p-5 bg-[#060911] space-y-1.5 text-xs">
-                <div className="text-indigo-300">{current.cliCommand}</div>
+              <div className="p-5 bg-[#0D0D0C] space-y-1.5 text-xs">
+                <div className="text-emerald-400 font-semibold">{current.cliCommand}</div>
                 {simulated[current.id] ? (
                   current.cliOutput.map((line) => (
                     <motion.div

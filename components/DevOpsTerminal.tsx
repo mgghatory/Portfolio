@@ -54,8 +54,8 @@ export function DevOpsTerminal() {
       command: "help",
       output: (
         <span className="text-slate-300">
-          Welcome to MG DevOps Shell. Type <span className="text-cyan-400">help</span>,{" "}
-          <span className="text-cyan-400">kubectl get pods</span>, or press <kbd className="px-1 py-0.5 rounded bg-white/10">Tab</kbd> to autocomplete.
+          Welcome to MG DevOps Shell. Type <span className="text-emerald-400">help</span>,{" "}
+          <span className="text-emerald-400">kubectl get pods</span>, or press <kbd className="px-1 py-0.5 rounded bg-white/10">Tab</kbd> to autocomplete.
         </span>
       ),
     },
@@ -135,7 +135,7 @@ export function DevOpsTerminal() {
       )
     } else if (cmd === "ls") {
       output = (
-        <div className="flex flex-wrap gap-4 text-cyan-400 text-xs">
+        <div className="flex flex-wrap gap-4 text-emerald-400 text-xs">
           <span>about/</span>
           <span>experience/</span>
           <span>projects/</span>
@@ -147,7 +147,7 @@ export function DevOpsTerminal() {
     } else if (cmd === "whoami") {
       output = (
         <div className="text-slate-200 text-xs space-y-0.5">
-          <div><span className="text-cyan-400 font-semibold">{PROFILE.name}</span> — {PROFILE.role}</div>
+          <div><span className="text-emerald-400 font-semibold">{PROFILE.name}</span> — {PROFILE.role}</div>
           <div className="text-slate-400">Region: {PROFILE.cloudRegion} ({PROFILE.location})</div>
         </div>
       )
@@ -168,7 +168,7 @@ export function DevOpsTerminal() {
         <div className="space-y-1 text-xs">
           {Object.entries(SKILL_CATEGORIES).map(([cat, list]) => (
             <div key={cat}>
-              <span className="text-cyan-400 font-semibold">{cat}:</span>{" "}
+              <span className="text-emerald-400 font-semibold">{cat}:</span>{" "}
               <span className="text-slate-300">{list.map((s) => s.name).join(", ")}</span>
             </div>
           ))}
@@ -190,7 +190,7 @@ export function DevOpsTerminal() {
         <div className="space-y-1 text-xs">
           {PROJECTS.map((proj) => (
             <div key={proj.slug}>
-              <span className="text-cyan-400">{proj.title}</span> [{proj.tech.join(", ")}]
+              <span className="text-emerald-400">{proj.title}</span> [{proj.tech.join(", ")}]
             </div>
           ))}
         </div>
@@ -221,13 +221,13 @@ export function DevOpsTerminal() {
       )
     } else if (cmd === "open github") {
       window.open(PROFILE.github, "_blank", "noopener,noreferrer")
-      output = <span className="text-cyan-400 text-xs">Opening GitHub...</span>
+      output = <span className="text-emerald-400 text-xs">Opening GitHub...</span>
     } else if (cmd === "open linkedin") {
       window.open(PROFILE.linkedin, "_blank", "noopener,noreferrer")
-      output = <span className="text-cyan-400 text-xs">Opening LinkedIn...</span>
+      output = <span className="text-emerald-400 text-xs">Opening LinkedIn...</span>
     } else if (cmd === "open cv") {
       window.open(PROFILE.cvUrl, "_blank", "noopener,noreferrer")
-      output = <span className="text-cyan-400 text-xs">Opening CV...</span>
+      output = <span className="text-emerald-400 text-xs">Opening CV...</span>
     } else if (cmd === "uptime") {
       playHealChime()
       output = (
@@ -239,7 +239,7 @@ export function DevOpsTerminal() {
       const enabled = cmd.endsWith("on")
       setSoundEnabled(enabled)
       output = (
-        <span className="text-cyan-400 text-xs">
+        <span className="text-emerald-400 text-xs">
           UI micro-sounds {enabled ? "enabled" : "muted"}.
         </span>
       )
@@ -247,7 +247,7 @@ export function DevOpsTerminal() {
       const msg = trimmed.slice(6).trim() || "GitOps all the things!"
       const border = "-".repeat(msg.length + 2)
       output = (
-        <pre className="text-cyan-300 text-xs leading-tight">
+        <pre className="text-emerald-300 text-xs leading-tight">
 {` ${border}
 < ${msg} >
  ${border}
@@ -270,7 +270,7 @@ export function DevOpsTerminal() {
     } else {
       output = (
         <span className="text-red-400 text-xs">
-          Command not found: {trimmed}. Type <span className="text-cyan-400">help</span> for options.
+          Command not found: {trimmed}. Type <span className="text-emerald-400">help</span> for options.
         </span>
       )
     }
@@ -317,7 +317,7 @@ export function DevOpsTerminal() {
         <motion.button
           aria-label="Open DevOps interactive terminal (backtick key)"
           title="DevOps Shell (` key)"
-          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 sm:bottom-6 sm:left-6 z-[85] flex items-center gap-2 px-3 sm:px-3.5 py-2.5 sm:py-3 bg-[#0f1624]/95 text-indigo-400 rounded-full border border-indigo-500/35 shadow-xl backdrop-blur-xl hover:scale-105 transition-transform hover:border-indigo-400"
+          className="hidden sm:flex fixed bottom-6 left-6 z-[85] items-center gap-2 px-3.5 py-3 bg-[#141413]/95 text-emerald-400 rounded-full border border-emerald-500/30 shadow-xl backdrop-blur-xl hover:scale-105 transition-transform hover:border-emerald-400"
           onClick={() => setIsOpen(true)}
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
@@ -336,15 +336,15 @@ export function DevOpsTerminal() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "100%", opacity: 0 }}
             transition={{ type: "spring", damping: 28, stiffness: 320 }}
-            className={`dark-surface fixed inset-x-0 bottom-0 z-[100] bg-[#090d16]/95 text-[#e2e8f0] font-mono text-sm border-t border-indigo-500/30 shadow-2xl backdrop-blur-2xl ${
+            className={`dark-surface fixed inset-x-0 bottom-0 z-[100] bg-[#111110]/95 text-[#F5F3EE] font-mono text-sm border-t border-emerald-500/30 shadow-2xl backdrop-blur-2xl ${
               isMobile ? "h-[100dvh] top-0 border-t-0" : "h-[380px]"
             }`}
           >
-            <div className="flex items-center justify-between px-4 py-2.5 bg-[#0f1624] border-b border-white/10 select-none">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-[#1C1C1A] border-b border-white/10 select-none">
               <div className="flex items-center gap-2">
-                <Terminal size={14} className="text-indigo-400" />
-                <span className="text-[#cbd5e1] font-semibold text-xs">
-                  devops-shell — bash (` key)
+                <Terminal size={14} className="text-emerald-400" />
+                <span className="text-[#F5F3EE] font-semibold text-xs">
+                  devops-shell — zsh (` key)
                 </span>
               </div>
               <div className="flex items-center gap-3 text-slate-400">
@@ -375,7 +375,7 @@ export function DevOpsTerminal() {
               {entries.map((item, idx) => (
                 <div key={idx}>
                   <div className="flex items-center gap-2 text-[#e2e8f0] text-xs">
-                    <span className="text-indigo-400 font-bold">visitor@mg-cluster:~$</span>
+                    <span className="text-emerald-400 font-bold">visitor@mg-cluster:~$</span>
                     <span>{item.command}</span>
                   </div>
                   <div className="ml-4 mt-1 leading-relaxed">{item.output}</div>
@@ -383,7 +383,7 @@ export function DevOpsTerminal() {
               ))}
 
               <div className="flex items-center gap-2 pt-1 text-xs">
-                <span className="text-indigo-400 font-bold shrink-0">visitor@mg-cluster:~$</span>
+                <span className="text-emerald-400 font-bold shrink-0">visitor@mg-cluster:~$</span>
                 <form onSubmit={handleSubmit} className="flex-1">
                   <input
                     ref={inputRef}
@@ -393,7 +393,7 @@ export function DevOpsTerminal() {
                     onKeyDown={handleInputKeyDown}
                     aria-label="Terminal command input"
                     placeholder="type a command..."
-                    className="w-full bg-transparent border-none outline-none text-[#f1f5f9] focus:ring-0 caret-indigo-400 placeholder:text-[#64748b]"
+                    className="w-full bg-transparent border-none outline-none text-[#F5F3EE] focus:ring-0 caret-emerald-400 placeholder:text-[#9E9A90]"
                     autoComplete="off"
                     spellCheck={false}
                   />

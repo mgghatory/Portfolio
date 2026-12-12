@@ -52,7 +52,7 @@ export default function CardPage() {
             </p>
           </div>
 
-          <Card className="border-border bg-card/75 backdrop-blur-xl p-5 sm:p-10 mb-8">
+          <Card className="liquid-glass-elevated p-5 sm:p-10 mb-8 rounded-3xl">
             <CardContent className="p-0">
               <PlayfulBusinessCard />
             </CardContent>

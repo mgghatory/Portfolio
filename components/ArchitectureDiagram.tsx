@@ -220,8 +220,8 @@ export function ArchitectureDiagram({
 
   return (
     <div className="space-y-4 min-w-0 w-full">
-      <Card className="border-border bg-card/90 overflow-hidden gap-0 py-0 min-w-0 w-full">
-        <CardHeader className="p-3.5 sm:px-5 border-b border-border bg-muted/30 flex flex-col gap-3 space-y-0 min-w-0">
+      <Card className="liquid-glass overflow-hidden gap-0 py-0 min-w-0 w-full">
+        <CardHeader className="p-3.5 sm:px-5 border-b border-border/70 bg-background/30 flex flex-col gap-3 space-y-0 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2.5 min-w-0">
             {architecture.views.length > 1 ? (
               <Tabs value={activeView.id} onValueChange={handleViewChange} className="min-w-0 max-w-full">
@@ -324,8 +324,8 @@ export function ArchitectureDiagram({
                   <path
                     d="M 24 0 L 0 0 0 24"
                     fill="none"
-                    stroke="hsl(var(--border))"
-                    strokeOpacity="0.45"
+                    stroke="var(--border)"
+                    strokeOpacity="0.55"
                     strokeWidth="0.75"
                   />
                 </pattern>
@@ -339,7 +339,7 @@ export function ArchitectureDiagram({
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="hsl(var(--muted-foreground))" />
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--muted-foreground)" />
                 </marker>
 
                 <marker
@@ -351,7 +351,7 @@ export function ArchitectureDiagram({
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="hsl(var(--primary))" />
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent-foreground)" />
                 </marker>
               </defs>
 
@@ -380,8 +380,8 @@ export function ArchitectureDiagram({
                       fill="none"
                       stroke={
                         isConnected
-                          ? "hsl(var(--primary))"
-                          : "hsl(var(--muted-foreground))"
+                          ? "var(--accent-foreground)"
+                          : "var(--muted-foreground)"
                       }
                       strokeWidth={isConnected ? 2.2 : 1.5}
                       markerEnd={`url(#${isConnected ? arrowActiveId : arrowId})`}
@@ -394,9 +394,9 @@ export function ArchitectureDiagram({
                         width={labelWidth}
                         height={20}
                         rx={6}
-                        fill="hsl(var(--card))"
+                        fill="var(--card)"
                         stroke={
-                          isConnected ? "hsl(var(--primary))" : "hsl(var(--border))"
+                          isConnected ? "var(--accent-foreground)" : "var(--border)"
                         }
                         strokeWidth={1}
                       />
@@ -406,8 +406,8 @@ export function ArchitectureDiagram({
                         textAnchor="middle"
                         fill={
                           isConnected
-                            ? "hsl(var(--primary))"
-                            : "hsl(var(--muted-foreground))"
+                            ? "var(--accent-foreground)"
+                            : "var(--muted-foreground)"
                         }
                         fontSize="10"
                         fontFamily="var(--font-mono)"
@@ -456,13 +456,13 @@ export function ArchitectureDiagram({
                       width={NODE_W}
                       height={NODE_H}
                       rx={10}
-                      fill="hsl(var(--card))"
+                      fill="var(--card)"
                       stroke={
                         isInspected
-                          ? "hsl(var(--primary))"
+                          ? "var(--accent-foreground)"
                           : isNeighbor
-                            ? "hsl(var(--ring))"
-                            : "hsl(var(--border))"
+                            ? "var(--ring)"
+                            : "var(--border)"
                       }
                       strokeWidth={isInspected ? 2 : 1.25}
                     />
@@ -474,8 +474,8 @@ export function ArchitectureDiagram({
                       width={32}
                       height={32}
                       rx={7}
-                      fill="hsl(var(--muted))"
-                      stroke="hsl(var(--border))"
+                      fill="var(--muted)"
+                      stroke="var(--border)"
                       strokeWidth={1}
                     />
                     <g transform="translate(18, 26)">
@@ -483,7 +483,7 @@ export function ArchitectureDiagram({
                         size={16}
                         className={
                           isInspected
-                            ? "text-primary"
+                            ? "text-emerald-600 dark:text-emerald-400"
                             : "text-foreground/80"
                         }
                       />
@@ -492,7 +492,7 @@ export function ArchitectureDiagram({
                     <text
                       x={50}
                       y={30}
-                      fill="hsl(var(--foreground))"
+                      fill="var(--foreground)"
                       fontSize="11"
                       fontWeight={600}
                     >
@@ -502,7 +502,7 @@ export function ArchitectureDiagram({
                     <text
                       x={50}
                       y={46}
-                      fill="hsl(var(--muted-foreground))"
+                      fill="var(--muted-foreground)"
                       fontSize="9.5"
                       fontFamily="var(--font-mono)"
                     >
@@ -542,7 +542,7 @@ export function ArchitectureDiagram({
 
           {/* Node Inspector Panel */}
           {inspectedNode && (
-            <div className="p-4 sm:p-5 bg-card">
+            <div className="p-4 sm:p-5 bg-background/30 backdrop-blur-md">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2.5 min-w-0">
                   {(() => {

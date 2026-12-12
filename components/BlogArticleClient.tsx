@@ -65,7 +65,7 @@ export function BlogArticleClient({ post, relatedPosts }: BlogArticleClientProps
       btn.type = "button"
       btn.textContent = "Copy"
       btn.className =
-        "absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800/85 text-slate-200 border border-white/10 hover:bg-cyan-600 hover:text-white transition-colors"
+        "absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg text-[11px] font-mono liquid-glass-pill text-foreground border hover:border-primary/50 hover:text-primary transition-colors"
 
       const onClick = async () => {
         const text = pre.querySelector("code")?.textContent ?? pre.textContent ?? ""
@@ -97,7 +97,7 @@ export function BlogArticleClient({ post, relatedPosts }: BlogArticleClientProps
     <div className="min-h-screen bg-background text-foreground">
       <ScrollProgress />
 
-      <nav className="sticky top-0 bg-background/85 backdrop-blur-xl z-50 border-b border-border">
+      <nav className="sticky top-0 liquid-glass-elevated z-50 border-b">
         <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 flex justify-between items-center gap-2 h-16">
           <Button variant="ghost" size="sm" className="px-2.5 sm:px-3" asChild>
             <Link href="/blog">
@@ -191,7 +191,7 @@ export function BlogArticleClient({ post, relatedPosts }: BlogArticleClientProps
 
         <div className="px-4 sm:px-6 lg:px-8 my-10">
           <div
-            className="max-w-5xl mx-auto rounded-xl overflow-hidden border border-border shadow-xl bg-[#eef2f8]"
+            className="max-w-5xl mx-auto rounded-2xl overflow-hidden border border-border shadow-xl bg-[#efece4]"
             style={{ viewTransitionName: `blog-cover-${post.slug}` }}
           >
             <LazyImage
@@ -233,7 +233,7 @@ export function BlogArticleClient({ post, relatedPosts }: BlogArticleClientProps
                 return (
                   <Fragment key={`prose-${idx}`}>
                     <div
-                      className="prose prose-slate dark:prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:tracking-tight prose-p:leading-[1.75] prose-pre:rounded-xl prose-pre:border prose-pre:border-border prose-pre:bg-muted/70 dark:prose-pre:bg-[#0d1422] prose-pre:text-foreground prose-pre:p-4 prose-pre:pr-16 prose-headings:scroll-mt-24 prose-a:text-primary"
+                      className="prose prose-stone dark:prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:tracking-tight prose-p:leading-[1.75] prose-pre:rounded-xl prose-pre:border prose-pre:border-border prose-pre:bg-muted/70 dark:prose-pre:bg-[#141413] prose-pre:text-foreground prose-pre:p-4 prose-pre:pr-16 prose-headings:scroll-mt-24 prose-a:text-foreground"
                       dangerouslySetInnerHTML={{ __html: segment }}
                     />
                   </Fragment>
@@ -254,7 +254,7 @@ export function BlogArticleClient({ post, relatedPosts }: BlogArticleClientProps
               <div className="grid md:grid-cols-2 gap-6">
                 {relatedPosts.map((rel) => (
                   <Link key={rel.slug} href={`/blog/${rel.slug}`} className="block group">
-                    <Card className="h-full border-border hover:border-primary/50 transition-colors">
+                    <Card className="h-full liquid-glass hover:border-primary/50 transition-all">
                       <CardHeader>
                         <CardTitle className="text-base group-hover:text-primary transition-colors">
                           {rel.title}
@@ -302,29 +302,38 @@ function ShikiCodeBlock({ html, onCopy }: { html: string; onCopy: () => void }) 
   }
 
   return (
-    <div ref={blockRef} data-shiki-wrapped="1" className="relative group my-6">
-      <Button
-        type="button"
-        variant="secondary"
-        size="sm"
-        onClick={handleCopy}
-        aria-label="Copy code block"
-        className="absolute top-2.5 right-2.5 z-10 h-7 px-2.5 font-mono text-[11px] gap-1.5 border border-border shadow-xs"
-      >
-        {copied ? (
-          <>
-            <Check className="h-3 w-3 text-emerald-500" />
-            <span>Copied!</span>
-          </>
-        ) : (
-          <>
-            <Copy className="h-3 w-3" />
-            <span>Copy</span>
-          </>
-        )}
-      </Button>
+    <div
+      ref={blockRef}
+      data-shiki-wrapped="1"
+      className="relative group my-6 overflow-hidden rounded-2xl border liquid-glass"
+    >
+      <div className="flex items-center justify-between gap-2 px-3.5 py-2 border-b border-border/70 bg-background/40">
+        <span className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
+          code
+        </span>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={handleCopy}
+          aria-label="Copy code block"
+          className="h-7 px-2.5 font-mono text-[11px] gap-1.5 rounded-lg"
+        >
+          {copied ? (
+            <>
+              <Check className="h-3 w-3 text-emerald-500" />
+              <span>Copied!</span>
+            </>
+          ) : (
+            <>
+              <Copy className="h-3 w-3" />
+              <span>Copy</span>
+            </>
+          )}
+        </Button>
+      </div>
       <div
-        className="prose prose-slate dark:prose-invert prose-lg max-w-none prose-pre:my-0 prose-pre:rounded-xl prose-pre:border prose-pre:border-border prose-pre:bg-muted/70 dark:prose-pre:bg-[#0d1422] prose-pre:text-foreground prose-pre:p-4 prose-pre:pr-20"
+        className="prose prose-stone dark:prose-invert prose-lg max-w-none prose-pre:my-0 prose-pre:rounded-none prose-pre:border-0 prose-pre:bg-transparent dark:prose-pre:bg-[#141413]/90 prose-pre:text-foreground prose-pre:p-4"
         dangerouslySetInnerHTML={{ __html: html }}
       />
     </div>

@@ -19,8 +19,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px",
-          background: "linear-gradient(135deg, #090d16 0%, #0f1624 55%, #1d2b4a 100%)",
-          color: "#f1f5f9",
+          background: "linear-gradient(135deg, #f7f5f0 0%, #efece4 60%, #e3dfd5 100%)",
+          color: "#141413",
           fontFamily: "sans-serif",
         }}
       >
@@ -30,13 +30,13 @@ export default function OpenGraphImage() {
               width: "52px",
               height: "52px",
               borderRadius: "9999px",
-              background: "linear-gradient(135deg, #3b82f6, #4f46e5)",
+              background: "#141413",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
               fontSize: "22px",
               fontWeight: 800,
-              color: "#ffffff",
+              color: "#f7f5f0",
             }}
           >
             {PROFILE.initials}
@@ -45,7 +45,7 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               fontSize: "18px",
-              color: "#93c5fd",
+              color: "#15803d",
               letterSpacing: "0.14em",
               textTransform: "uppercase",
             }}
@@ -58,15 +58,15 @@ export default function OpenGraphImage() {
           <div style={{ display: "flex", fontSize: "66px", fontWeight: 900, lineHeight: 1.05 }}>
             {PROFILE.name}
           </div>
-          <div style={{ display: "flex", fontSize: "34px", fontWeight: 700, color: "#6366f1" }}>
+          <div style={{ display: "flex", fontSize: "34px", fontWeight: 700, color: "#15803d" }}>
             {PROFILE.role}
           </div>
-          <div style={{ display: "flex", fontSize: "22px", color: "#94a3b8", maxWidth: "880px", lineHeight: 1.4 }}>
+          <div style={{ display: "flex", fontSize: "22px", color: "#6b675e", maxWidth: "880px", lineHeight: 1.4 }}>
             Kubernetes · ArgoCD GitOps · Terraform · AWS · Docker · Prometheus &amp; Grafana
           </div>
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: "18px", color: "#64748b" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: "18px", color: "#6b675e" }}>
           <span>github.com/mujemi26</span>
           <span>All Systems Operational</span>
         </div>

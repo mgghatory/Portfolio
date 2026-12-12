@@ -24,7 +24,7 @@ export function BusinessCardDialog({
 }: BusinessCardDialogProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="w-[calc(100vw-1.5rem)] max-w-[calc(100vw-1.5rem)] sm:max-w-2xl p-4 sm:p-6 overflow-x-hidden">
+      <DialogContent className="w-[calc(100vw-1.5rem)] max-w-[calc(100vw-1.5rem)] sm:max-w-2xl p-4 sm:p-6 overflow-x-hidden liquid-glass-elevated border">
         <DialogHeader className="pr-8 text-left">
           <DialogTitle className="flex items-center gap-2 font-bold">
             <IdCard className="h-4 w-4 text-primary shrink-0" />

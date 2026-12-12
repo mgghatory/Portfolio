@@ -16,7 +16,7 @@ export function AboutSection() {
           <div className="w-20 h-1 bg-primary mx-auto rounded-full" />
         </div>
 
-        <Card className="p-5 sm:p-10 bg-card/80 backdrop-blur-xl border-border/80 shadow-xl rounded-3xl relative overflow-hidden">
+        <Card className="p-5 sm:p-10 liquid-glass-elevated rounded-3xl relative overflow-hidden">
           <div className="grid md:grid-cols-[220px_1fr] gap-6 sm:gap-8 items-center">
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
@@ -60,7 +60,7 @@ export function AboutSection() {
               ))}
 
               <div className="pt-4 border-t border-border/70 grid sm:grid-cols-2 gap-4">
-                <div className="flex items-start gap-3 rounded-2xl bg-muted/50 p-4 border border-border/60">
+                <div className="flex items-start gap-3 rounded-2xl liquid-glass-pill p-4 border">
                   <GraduationCap className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                   <div>
                     <div className="text-sm font-semibold">{PROFILE.education.degree}</div>
@@ -69,7 +69,7 @@ export function AboutSection() {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-start gap-3 rounded-2xl bg-muted/50 p-4 border border-border/60">
+                <div className="flex items-start gap-3 rounded-2xl liquid-glass-pill p-4 border">
                   <ShieldCheck className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />
                   <div>
                     <div className="text-sm font-semibold">Cloud &amp; Kubernetes Certified</div>

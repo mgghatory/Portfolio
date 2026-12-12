@@ -130,7 +130,7 @@ export function SkillCluster({ skills }: SkillClusterProps) {
           }}
           className="w-full sm:w-auto"
         >
-          <TabsList className="w-full sm:w-auto">
+          <TabsList className="w-full sm:w-auto liquid-glass-pill border">
             <TabsTrigger value="split" className="flex-1 sm:flex-initial font-mono text-xs px-3">
               Split View
             </TabsTrigger>
@@ -207,10 +207,10 @@ export function SkillCluster({ skills }: SkillClusterProps) {
       {viewMode !== "3d" && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {Object.entries(skills).map(([category, skillList], catIndex) => (
-            <Card key={category} className="border-border bg-card/90 backdrop-blur-xl gap-0 py-0 overflow-hidden">
-              <CardHeader className="py-4 px-5 border-b border-border bg-muted/25 flex flex-row items-center justify-between gap-3 space-y-0">
+            <Card key={category} className="liquid-glass gap-0 py-0 overflow-hidden">
+              <CardHeader className="py-4 px-5 border-b border-border/70 bg-background/30 flex flex-row items-center justify-between gap-3 space-y-0">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="p-2 rounded-lg border border-border bg-background text-primary shrink-0">
+                  <div className="p-2 rounded-lg border border-border bg-accent text-accent-foreground shrink-0">
                     {getCategoryIcon(category)}
                   </div>
                   <div className="min-w-0">
@@ -254,12 +254,12 @@ export function SkillCluster({ skills }: SkillClusterProps) {
                             stiffness: isHealing ? 120 : 240,
                             damping: isHealing ? 20 : 16,
                           }}
-                          className={`rounded-lg border p-3.5 transition-colors flex flex-col gap-2.5 ${
+                          className={`rounded-xl border p-3.5 transition-colors flex flex-col gap-2.5 ${
                             chaosActive
                               ? "bg-destructive/10 border-destructive/50"
                               : isHealing
                                 ? "bg-emerald-500/5 border-emerald-500/40"
-                                : "bg-background/60 border-border hover:border-primary/50"
+                                : "liquid-glass-pill hover:border-primary/50"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -268,7 +268,9 @@ export function SkillCluster({ skills }: SkillClusterProps) {
                                 size={17}
                                 strokeWidth={1.75}
                                 className={
-                                  chaosActive ? "text-destructive shrink-0" : "text-primary shrink-0"
+                                  chaosActive
+                                    ? "text-destructive shrink-0"
+                                    : "text-emerald-700 dark:text-emerald-400 shrink-0"
                                 }
                               />
                               <span className="font-semibold text-sm truncate">

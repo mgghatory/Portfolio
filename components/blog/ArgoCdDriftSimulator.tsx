@@ -50,8 +50,8 @@ export function ArgoCdDriftSimulator() {
   }
 
   return (
-    <div className="not-prose my-8 rounded-2xl border border-primary/30 bg-card/85 backdrop-blur-xl shadow-xl overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-muted/50 border-b border-border/70">
+    <div className="not-prose my-8 rounded-2xl border liquid-glass overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-background/40 border-b border-border/70">
         <div className="flex items-center gap-2.5">
           <GitBranch className="h-4 w-4 text-primary" />
           <span className="font-mono text-xs font-bold uppercase tracking-wider">
@@ -176,8 +176,8 @@ export function ArgoCdDriftSimulator() {
           )}
         </div>
 
-        <div className="rounded-lg bg-[#090d16] text-[#e2e8f0] px-3.5 py-2.5 font-mono text-xs border border-border">
-          <span className="text-indigo-400 mr-2">$</span>
+        <div className="rounded-lg bg-[#141413] text-[#F5F3EE] px-3.5 py-2.5 font-mono text-xs border border-[#2B2A27]">
+          <span className="text-emerald-400 mr-2">$</span>
           {eventLog}
         </div>
       </div>

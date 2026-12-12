@@ -16,10 +16,10 @@ interface PlayfulFaceProps {
 
 export function PlayfulCardFront({
   exportMode = false,
-  themeMode = "dark",
+  themeMode = "light",
   className,
 }: PlayfulFaceProps) {
-  const isLight = themeMode === "light"
+  const isDark = themeMode === "dark"
   const latestRole = EXPERIENCES[0]?.position ?? PROFILE.role
   const orgLocation = EXPERIENCES[0]
     ? `${EXPERIENCES[0].company} • ${EXPERIENCES[0].location}`
@@ -28,15 +28,21 @@ export function PlayfulCardFront({
   return (
     <div
       className={cn(
-        "relative w-full h-full rounded-3xl overflow-hidden flex items-center justify-between select-none border transition-colors duration-300",
-        isLight
-          ? "bg-[#FFFFFF] text-[#0B1120] border-[#C7D2FE]"
-          : "bg-[#0F1624] text-[#F1F5F9] border-[#2B3B5E]",
+        "relative w-full h-full rounded-3xl overflow-hidden flex items-center justify-between select-none border transition-colors duration-300 bg-[#C7EBD1] text-[#134E2E]",
+        isDark ? "border-[#1F6A42]" : "border-[#9ED8B0]",
         exportMode ? "p-8 gap-6" : "p-4 sm:p-7 gap-3 sm:gap-6",
         className,
       )}
     >
-      {/* Electric cobalt/indigo organic wavy SVG blob shapes */}
+      {/* macOS Liquid Glass specular rim */}
+      {!exportMode && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/75 to-transparent"
+        />
+      )}
+
+      {/* Organic Sage / Mint Wavy SVG Blob Shapes */}
       <svg
         aria-hidden="true"
         viewBox="0 0 480 300"
@@ -45,52 +51,33 @@ export function PlayfulCardFront({
       >
         <path
           d="M-30,65 C45,18 125,95 215,52 C295,14 385,78 510,28 L510,-20 L-30,-20 Z"
-          fill={isLight ? "#EEF2FF" : "#172033"}
+          fill="#B3E2C1"
           opacity="0.95"
         />
         <path
           d="M-20,255 C60,210 155,275 260,232 C345,196 420,245 505,212 L505,320 L-20,320 Z"
-          fill={isLight ? "#E0E7FF" : "#1D2B4A"}
-          opacity={isLight ? "0.78" : "0.72"}
+          fill="#9ED8B0"
+          opacity="0.72"
         />
-        <circle
-          cx="390"
-          cy="90"
-          r="102"
-          fill={isLight ? "#6366F1" : "#4F46E5"}
-          opacity={isLight ? "0.12" : "0.22"}
-        />
+        <circle cx="390" cy="90" r="102" fill="#86EFAC" opacity="0.28" />
         <path
           d="M275,270 C310,205 390,190 455,235 C485,256 495,285 495,310 L260,310 Z"
-          fill="#3B82F6"
-          opacity={isLight ? "0.14" : "0.16"}
+          fill="#15803D"
+          opacity="0.1"
         />
       </svg>
 
       {/* Left Column: Playful Display Typography & Role */}
       <div className="relative z-10 flex-1 min-w-0 h-full flex flex-col justify-between py-0.5">
-        <div
-          className={cn(
-            "inline-flex items-center gap-1.5 w-fit rounded-full border px-2.5 py-0.5 font-mono text-[10px] sm:text-[11px] font-semibold",
-            isLight
-              ? "bg-[#EEF2FF]/95 border-[#C7D2FE] text-[#4338CA]"
-              : "bg-[#1D2B4A]/90 border-[#6366F1]/40 text-[#A5B4FC]",
-          )}
-        >
-          <span
-            className={cn(
-              "h-1.5 w-1.5 rounded-full",
-              isLight ? "bg-[#2563EB]" : "bg-[#3B82F6]",
-            )}
-          />
+        <div className="inline-flex items-center gap-1.5 w-fit rounded-full border border-[#134E2E]/20 bg-[#B3E2C1]/85 px-2.5 py-0.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#134E2E]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#15803D]" />
           <span>{PROFILE.cloudRegion}</span>
         </div>
 
         <div className="my-auto py-1">
           <h3
             className={cn(
-              "font-display font-extrabold tracking-tight leading-[1.08]",
-              isLight ? "text-[#0B1120]" : "text-[#F1F5F9]",
+              "font-display font-extrabold tracking-tight text-[#134E2E] leading-[1.08]",
               exportMode ? "text-[1.95rem]" : "text-xl sm:text-[1.75rem]",
             )}
           >
@@ -98,8 +85,7 @@ export function PlayfulCardFront({
           </h3>
           <p
             className={cn(
-              "font-semibold mt-1 sm:mt-1.5 tracking-tight leading-snug",
-              isLight ? "text-[#4F46E5]" : "text-[#93C5FD]",
+              "font-semibold text-[#166534] mt-1 sm:mt-1.5 tracking-tight leading-snug",
               exportMode ? "text-base" : "text-xs sm:text-sm",
             )}
           >
@@ -107,8 +93,7 @@ export function PlayfulCardFront({
           </p>
           <p
             className={cn(
-              "font-mono mt-0.5 sm:mt-1 truncate",
-              isLight ? "text-[#475569]" : "text-[#94A3B8]",
+              "font-mono text-[#134E2E]/80 mt-0.5 sm:mt-1 truncate",
               exportMode ? "text-xs" : "text-[10.5px] sm:text-xs",
             )}
           >
@@ -118,8 +103,7 @@ export function PlayfulCardFront({
 
         <div
           className={cn(
-            "font-mono truncate",
-            isLight ? "text-[#475569]" : "text-[#94A3B8]",
+            "font-mono text-[#134E2E]/75 truncate",
             exportMode ? "text-[11px]" : "text-[10px] sm:text-[11px]",
           )}
         >
@@ -130,10 +114,7 @@ export function PlayfulCardFront({
       {/* Right Column: Clean Square Portrait Frame */}
       <div
         className={cn(
-          "relative z-10 shrink-0 rounded-2xl border-2 overflow-hidden shadow-md",
-          isLight
-            ? "border-[#6366F1]/35 bg-[#EEF2FF]"
-            : "border-[#6366F1]/50 bg-[#172033]",
+          "relative z-10 shrink-0 rounded-2xl border-2 border-white/85 bg-[#B3E2C1] overflow-hidden shadow-md",
           exportMode
             ? "w-[152px] h-[152px]"
             : "w-[92px] h-[92px] sm:w-[138px] sm:h-[138px]",
@@ -152,23 +133,25 @@ export function PlayfulCardFront({
 
 export function PlayfulCardBack({
   exportMode = false,
-  themeMode = "dark",
   className,
 }: PlayfulFaceProps) {
-  const isLight = themeMode === "light"
-
   return (
     <div
       className={cn(
-        "relative w-full h-full rounded-3xl overflow-hidden flex flex-col justify-between select-none border transition-colors duration-300",
-        isLight
-          ? "bg-[#EEF2FF] text-[#1E1B4B] border-[#C7D2FE]"
-          : "bg-[#111836] text-[#E0E7FF] border-[#312E81]",
+        "relative w-full h-full rounded-3xl overflow-hidden flex flex-col justify-between select-none border border-[#1B5E3A] bg-[#0D4429] text-[#C7EBD1] transition-colors duration-300",
         exportMode ? "p-8" : "p-4 sm:p-7",
         className,
       )}
     >
-      {/* Subtle indigo/cobalt organic contours */}
+      {/* macOS Liquid Glass specular rim */}
+      {!exportMode && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
+        />
+      )}
+
+      {/* Subtle Deep Forest Organic Contours */}
       <svg
         aria-hidden="true"
         viewBox="0 0 480 300"
@@ -177,30 +160,19 @@ export function PlayfulCardBack({
       >
         <path
           d="M-25,70 C55,20 140,105 245,55 C340,10 420,80 510,35 L510,-20 L-25,-20 Z"
-          fill={isLight ? "#E0E7FF" : "#1D2B4A"}
-          opacity={isLight ? "0.85" : "0.7"}
+          fill="#134E2E"
+          opacity="0.78"
         />
         <path
           d="M-20,255 C90,210 190,285 310,235 C390,200 455,245 505,220 L505,320 L-20,320 Z"
-          fill={isLight ? "#DBEAFE" : "#090D16"}
-          opacity="0.82"
+          fill="#09331E"
+          opacity="0.88"
         />
-        <circle
-          cx="95"
-          cy="215"
-          r="78"
-          fill={isLight ? "#6366F1" : "#4F46E5"}
-          opacity={isLight ? "0.15" : "0.22"}
-        />
+        <circle cx="95" cy="215" r="78" fill="#15803D" opacity="0.24" />
       </svg>
 
       {/* Top Tag */}
-      <div
-        className={cn(
-          "relative z-10 flex items-center justify-between text-[10px] sm:text-[11px] font-mono",
-          isLight ? "text-[#3730A3]" : "text-[#CBD5E1]",
-        )}
-      >
+      <div className="relative z-10 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-[#A7F3D0]">
         <span>{PROFILE.name.toUpperCase()}</span>
         <span>{PROFILE.email}</span>
       </div>
@@ -220,7 +192,7 @@ export function PlayfulCardBack({
           <path
             d="M42,30 C64,23 94,20 116,24"
             fill="none"
-            stroke={isLight ? "#1E1B4B" : "#E0E7FF"}
+            stroke="#C7EBD1"
             strokeWidth="7.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -229,18 +201,18 @@ export function PlayfulCardBack({
           <path
             d="M84,26 C81,56 79,88 64,104 C51,117 31,111 33,94 C35,78 58,72 86,66 C99,63 107,56 112,48 C109,62 108,74 115,76 C122,78 131,64 139,51 C138,63 138,74 140,76 C141,65 151,48 161,50 C168,51 168,66 168,75 C171,64 180,48 190,50 C197,51 196,67 199,74 C203,64 212,49 221,50 C228,51 227,66 229,74 C232,64 241,48 250,50 C257,51 255,68 260,74 C264,77 271,69 277,52 C276,65 279,74 286,72 C292,70 299,59 304,48 C299,78 294,104 280,115 C268,124 252,117 256,104 C261,91 285,84 314,74"
             fill="none"
-            stroke={isLight ? "#1E1B4B" : "#E0E7FF"}
+            stroke="#C7EBD1"
             strokeWidth="7.2"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           {/* Playful dot over i */}
-          <circle cx="117" cy="31" r="4.8" fill={isLight ? "#2563EB" : "#93C5FD"} />
+          <circle cx="117" cy="31" r="4.8" fill="#86EFAC" />
           {/* Brush flourish underline */}
           <path
             d="M96,95 C146,85 210,82 262,88"
             fill="none"
-            stroke={isLight ? "#4F46E5" : "#60A5FA"}
+            stroke="#6EE7B7"
             strokeWidth="3.6"
             strokeLinecap="round"
             opacity="0.85"
@@ -249,12 +221,7 @@ export function PlayfulCardBack({
       </div>
 
       {/* Subtle Monospace Footer */}
-      <div
-        className={cn(
-          "relative z-10 flex items-center justify-between text-[10px] sm:text-[11px] font-mono",
-          isLight ? "text-[#475569]" : "text-[#CBD5E1]",
-        )}
-      >
+      <div className="relative z-10 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-[#A7F3D0]">
         <span className="truncate">{formatHostPath(PROFILE.siteUrl)}</span>
         <span className="shrink-0 ml-2">Cairo, EG</span>
       </div>
@@ -270,11 +237,11 @@ export function CompanionQrBadge() {
         size={72}
         level="H"
         bgColor="#ffffff"
-        fgColor="#1E1B4B"
+        fgColor="#134E2E"
       />
       <span
         aria-hidden="true"
-        className="absolute flex items-center justify-center w-6 h-6 rounded-md bg-[#4F46E5] text-white border-2 border-white font-mono font-bold text-[9px] shadow-xs"
+        className="absolute flex items-center justify-center w-6 h-6 rounded-md bg-[#134E2E] text-[#C7EBD1] border-2 border-white font-mono font-bold text-[9px] shadow-xs"
       >
         {PROFILE.initials}
       </span>
