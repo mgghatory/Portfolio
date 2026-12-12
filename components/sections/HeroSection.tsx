@@ -135,15 +135,24 @@ export function HeroSection() {
         className="flex flex-col md:flex-row md:items-start justify-between gap-6 mb-10"
       >
         <div className="flex items-start gap-4 max-w-lg">
-          <div className="relative h-12 w-12 rounded-full overflow-hidden border border-border shrink-0 bg-muted">
-            <Image
-              src="/profile.jpg"
-              alt={PROFILE.name}
-              fill
-              sizes="48px"
-              className="object-cover"
-              priority
-            />
+          <div className="group relative h-[54px] w-[54px] rounded-full p-[2.5px] shrink-0 shadow-[0_10px_24px_-10px_rgba(0,0,0,0.3)]">
+            <span aria-hidden="true" className="liquid-metal-halo rounded-full opacity-40" />
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 rounded-full overflow-hidden ring-1 ring-black/10 dark:ring-white/20"
+            >
+              <span className="liquid-metal-ring" />
+            </span>
+            <div className="relative z-10 h-full w-full rounded-full overflow-hidden bg-[#7A0000]">
+              <Image
+                src="/profile.jpg"
+                alt={PROFILE.name}
+                fill
+                sizes="54px"
+                className="object-cover object-top"
+                priority
+              />
+            </div>
           </div>
           <div>
             <h1 className="font-sans text-[15px] sm:text-base font-normal leading-relaxed text-foreground max-w-[34ch]">

@@ -24,14 +24,27 @@ export function AboutSection() {
               viewport={{ once: true }}
               className="mx-auto md:mx-0 flex flex-col items-center text-center min-w-0"
             >
-              <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden border-2 border-primary/40 shadow-lg shadow-primary/10">
-                <Image
-                  src="/profile.jpg"
-                  alt={PROFILE.name}
-                  fill
-                  sizes="176px"
-                  className="object-cover"
+              {/* Chromatic Liquid-Metal Portrait Frame sized to natural 2:3 ratio so full head is uncropped */}
+              <div className="group relative w-44 aspect-[2/3] sm:w-48 rounded-[1.75rem] p-[3.5px] shadow-[0_18px_40px_-14px_rgba(0,0,0,0.34)] transition-transform duration-300 hover:-translate-y-0.5">
+                <span
+                  aria-hidden="true"
+                  className="liquid-metal-halo rounded-[1.95rem] opacity-45 group-hover:opacity-75"
                 />
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-[1.75rem] overflow-hidden ring-1 ring-black/10 dark:ring-white/20"
+                >
+                  <span className="liquid-metal-ring" />
+                </span>
+                <div className="relative z-10 w-full h-full rounded-[calc(1.75rem-3.5px)] overflow-hidden bg-[#7A0000]">
+                  <Image
+                    src="/profile.jpg"
+                    alt={PROFILE.name}
+                    fill
+                    sizes="(max-width: 640px) 176px, 192px"
+                    className="object-cover object-top"
+                  />
+                </div>
               </div>
               <div className="mt-4 space-y-1">
                 <div className="font-bold text-lg">{PROFILE.name}</div>

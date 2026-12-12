@@ -124,7 +124,7 @@ export function PlayfulCardFront({
         <img
           src="/profile.jpg"
           alt={PROFILE.name}
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-top"
         />
       </div>
     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CornerDownLeft, Sparkles, VolumeX, X } from "lucide-react";
@@ -8,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
 import { useUiSound } from "@/components/SoundProvider";
+import type { KubeOrbMode } from "@/components/three/KubeOrb";
 import {
   CERTIFICATIONS,
   PROFILE,
@@ -15,6 +17,11 @@ import {
   SKILL_CATEGORIES,
 } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
+
+const KubeOrb = dynamic(
+  () => import("@/components/three/KubeOrb").then((m) => m.KubeOrb),
+  { ssr: false },
+);
 
 type SplashPhase = "idle" | "awaiting-gesture" | "playing" | "exiting";
 
@@ -40,12 +47,14 @@ export function SplashIntro() {
   const { soundEnabled, mounted: soundMounted, setSoundEnabled } = useUiSound();
 
   const [phase, setPhase] = useState<SplashPhase>("idle");
+  const [splashOrbMode, setSplashOrbMode] = useState<KubeOrbMode>("chrome");
   const [mutedDuringPlay, setMutedDuringPlay] = useState(false);
   const [typedLength, setTypedLength] = useState(TYPED_COMMAND.length);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const holdTimerRef = useRef<number | null>(null);
   const exitTimerRef = useRef<number | null>(null);
+  const orbModeTimerRef = useRef<number | null>(null);
   const hasAutoTriggeredRef = useRef(false);
 
   const clearTimers = useCallback(() => {
@@ -56,6 +65,10 @@ export function SplashIntro() {
     if (exitTimerRef.current !== null) {
       window.clearTimeout(exitTimerRef.current);
       exitTimerRef.current = null;
+    }
+    if (orbModeTimerRef.current !== null) {
+      window.clearTimeout(orbModeTimerRef.current);
+      orbModeTimerRef.current = null;
     }
   }, []);
 
@@ -80,7 +93,13 @@ export function SplashIntro() {
 
   const startPlayingVisuals = useCallback(() => {
     clearTimers();
+    setSplashOrbMode("chrome");
     setPhase("playing");
+
+    // Shift splash KubeOrb to GitOps 6-spoke K8s helm mode ahead of peak pulse
+    orbModeTimerRef.current = window.setTimeout(() => {
+      setSplashOrbMode("gitops");
+    }, 1550);
 
     // Dissolve visual overlay at 3.65s so the 4.35s-6.03s audio tail fades out over Hero
     holdTimerRef.current = window.setTimeout(() => {
@@ -526,30 +545,21 @@ export function SplashIntro() {
                 aria-hidden="true"
               />
 
-              {/* Phase 2 (0.9s): MG Editorial Glass Monogram */}
+              {/* Phase 2 (0.7s): 3D KubeOrb Liquid Chrome Centerpiece */}
               <motion.div
-                initial={{ scale: 0.78, opacity: 0, filter: "blur(8px)" }}
+                initial={{ scale: 0.72, opacity: 0, filter: "blur(8px)" }}
                 animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
                 transition={{
-                  delay: 0.9,
+                  delay: 0.7,
                   duration: 0.9,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-primary text-primary-foreground font-mono font-bold text-2xl sm:text-3xl shadow-2xl ring-1 ring-border flex items-center justify-center overflow-hidden"
+                className="relative z-10 flex items-center justify-center rounded-full"
               >
-                <span className="relative z-10">{PROFILE.initials}</span>
-
-                {/* 1.5s Diagonal specular sheen sweep */}
-                <motion.div
-                  initial={{ x: "-130%" }}
-                  animate={{ x: "170%" }}
-                  transition={{
-                    delay: 1.5,
-                    duration: 0.9,
-                    ease: "easeInOut",
-                  }}
-                  className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-20 bg-gradient-to-r from-transparent via-white/45 to-transparent"
-                  aria-hidden="true"
+                <KubeOrb
+                  size={108}
+                  mode={splashOrbMode}
+                  ariaLabel="KubeOrb launch centerpiece"
                 />
               </motion.div>
             </div>
